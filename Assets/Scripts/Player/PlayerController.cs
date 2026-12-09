@@ -10,12 +10,14 @@ public class PlayerController : MonoBehaviour
     private Vector2 moveInput;
     private Vector2 moveVelocity;
 
+    private bool isVisible;
+
     //Attached to player
     //Handles physics to move player up, down, left, and right
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-
+        isVisible = false;
     }
 
     //Get player movement here
@@ -51,4 +53,38 @@ public class PlayerController : MonoBehaviour
             transform.eulerAngles = new Vector3(0, 180, 0);
         }
     }
+
+    public bool isPlayerVisible()
+    {
+        return isVisible;
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Light"))
+        {
+            Debug.Log("Player entered torchlight");
+            isVisible = true;
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Light"))
+        {
+            Debug.Log("Player exited torchlight");
+            isVisible = false;
+        }
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+
+    }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+
+    }
+
 }

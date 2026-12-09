@@ -1,34 +1,55 @@
-using System.Threading;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class EnemyController : MonoBehaviour
 {
     private Transform target;
+    private Transform visionPivot;
     private Vector2 startPosition;
+    private Vector3 startRotation;
+    private Vector3 startVisionRotation;
+
+    private bool startFlipX;
     public float moveSpeed;
     public float health;
 
     private Animator animator;
-    private bool isDead;
     private SpriteRenderer spriteRenderer;
 
+    private bool isDead;
     private bool isPlayerDetected;
     private bool isSearchingForPlayer;
+    private bool isPlayerInCloseRange;
+    private bool isPlayerInVisionCone;
 
     public float searchTimer;
     private float timer = 0f;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    //Attached to the enemy
     void Start()
     {
-        //get a reference to the player
+        //Get a reference to the player
         target = GameObject.FindGameObjectWithTag("Player").transform;
+
+        //This works because VisionPivot is a child of the enemy
+        visionPivot = transform.Find("VisionPivot");
+
+        //Store the enemy sprite
+        spriteRenderer = GetComponent<SpriteRenderer>();
+
+        //Stores the start positions and rotations
         startPosition = transform.position;
+        startRotation = transform.eulerAngles;
+        startVisionRotation = visionPivot.localEulerAngles;
+        startFlipX = spriteRenderer.flipX;
+
         animator = GetComponent<Animator>();
+
         isDead = false;
         isPlayerDetected = false;
         isSearchingForPlayer = false;
+        isPlayerInCloseRange = false;
+        isPlayerInVisionCone = false;
+
     }
 
     // Update is called once per frame
@@ -38,12 +59,12 @@ public class EnemyController : MonoBehaviour
         {
             return;
         }
-
         if (isPlayerDetected)
         {
             moveTowardsPlayer();
         }
 
+        //Timer for how long the enemy searches for the player
         else if (isSearchingForPlayer)
         {
             timer += Time.deltaTime;
@@ -52,7 +73,7 @@ public class EnemyController : MonoBehaviour
             {
                 timer = 0f;
                 isSearchingForPlayer = false;
-                Debug.Log("Enemy stopped searching for player");
+                //Debug.Log("Enemy stopped searching for player");
             }
 
             else
@@ -61,6 +82,7 @@ public class EnemyController : MonoBehaviour
             }
         }
 
+        //If enemy is not chasing or searching, return to start position
         else if (Vector2.Distance(transform.position, startPosition) > 0.001f)
         {
             resetPosition();
@@ -73,28 +95,35 @@ public class EnemyController : MonoBehaviour
         {
             return;
         }
-        
-        transform.position = Vector2.MoveTowards(transform.position, target.position, moveSpeed * Time.deltaTime);
+
+        //Enemy faces the player
         faceTarget(target.position);
+
+        //Enemy moves towards the player
+        transform.position = Vector2.MoveTowards(transform.position, target.position, moveSpeed * Time.deltaTime);
     }
 
     private void resetPosition()
     {
-        if (target == null)
-        {
-            return;
-        }
-
         Debug.Log("Enemy is resetting their position");
-        transform.position = Vector2.MoveTowards(transform.position, startPosition, moveSpeed * Time.deltaTime);
+
+        //Enemy faces their start position
         faceTarget(startPosition);
 
-        if (Vector2.Distance(transform.position, startPosition) <= 0f)
+        //Enemy moves back to their start position
+        transform.position = Vector2.MoveTowards(transform.position,startPosition,moveSpeed * Time.deltaTime);
+
+        //Enemy position, rotation, vision cone direction, and sprite are reset to their start positions
+        if (Vector2.Distance(transform.position, startPosition) <= 0.001f)
         {
-            transform.eulerAngles = new Vector3(0, 0, 0);
+            transform.position = startPosition;
+            transform.eulerAngles = startRotation;
+            visionPivot.localEulerAngles = startVisionRotation;
+            spriteRenderer.flipX = startFlipX;
         }
     }
 
+    //Called when player enters the vision colliders
     public void playerDetected()
     {
         isPlayerDetected = true;
@@ -102,11 +131,67 @@ public class EnemyController : MonoBehaviour
         timer = 0f;
     }
 
+    //Called when player exits the vision colliders
     public void playerLost()
     {
-        isSearchingForPlayer = true;
-        isPlayerDetected = false;
-        timer = 0f;
+        //Only triggers search if the player was detected
+        if (isPlayerDetected)
+        {
+            isSearchingForPlayer = true;
+            isPlayerDetected = false;
+            timer = 0f;
+
+            Debug.Log("Enemy is searching for player");
+        }
+
+    }
+
+    public bool getIsPlayerDetected()
+    {
+        return isPlayerDetected;
+    }
+
+    public bool getIsSearchingForPlayer()
+    {
+        return isSearchingForPlayer;
+    }
+
+    //Called by CloseRangeVisionController when player enters or exits its collider
+    public void setCloseRangeDetection(bool detected)
+    {
+        if (isPlayerInCloseRange != detected)
+        {
+            isPlayerInCloseRange = detected;
+            updateDetection();
+        }
+    }
+
+    //Called by VisionConeChecker when player enters or exits its collider
+    public void setVisionConeDetection(bool detected)
+    {
+        if (isPlayerInVisionCone != detected)
+        {
+            isPlayerInVisionCone = detected;
+            updateDetection();
+        }
+    }
+
+    private void updateDetection()
+    {
+        if (isDead)
+        {
+            return;
+        }
+
+        //If either the player is in close range or in the vision cone (and visible) call playerDetected
+        if (isPlayerInCloseRange || isPlayerInVisionCone)
+        {
+            playerDetected();
+        }
+        else
+        {
+            playerLost();
+        }
     }
 
     private void takeDamage(float damage)
@@ -133,16 +218,26 @@ public class EnemyController : MonoBehaviour
 
     private void faceTarget(Vector2 target)
     {
-        if (target != null)
+        Vector2 direction = target - (Vector2)transform.position;
+
+        if (direction.sqrMagnitude < 0.0001f)
         {
-            if (transform.position.x > target.x)
-            {
-                transform.eulerAngles = new Vector3(0, 0, 0);
-            }
-            else if (transform.position.x < target.x)
-            {
-                transform.eulerAngles = new Vector3(0, 180, 0);
-            }
+            return;
+        }
+
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+
+        //visionPivot is rotated allowing the vision cone to move in the target direction
+        visionPivot.localEulerAngles = new Vector3(0, 0, angle + 180f);
+
+        //Flips the sprite depending on target direction
+        if (direction.x < 0)
+        {
+            spriteRenderer.flipX = false;
+        }
+        else if (direction.x > 0)
+        {
+            spriteRenderer.flipX = true;
         }
     }
 }

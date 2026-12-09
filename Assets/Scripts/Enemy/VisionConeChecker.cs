@@ -1,42 +1,82 @@
+using UnityEditor.Build;
 using UnityEngine;
 
 public class VisionConeChecker : MonoBehaviour
 {
+    public Color detectedColor = Color.red;
+    public Color undetectedColor = Color.yellow;
 
     private EnemyController enemyControllerScript;
+    private SpriteRenderer spriteRenderer;
 
+    //Attached to VisionCone as a child of the VisionPivot and Enemy
     private void Start()
     {
         enemyControllerScript = GetComponentInParent<EnemyController>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+    }
+
+    private void Update()
+    {
+        updateVisionColor();
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("Player"))
-        {
-            Debug.Log("Player entered vision cone");
-            enemyControllerScript.playerDetected();
-        }
+        checkPlayerVisibility(collision);
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    private void OnTriggerStay2D(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("Player"))
-        {
-            Debug.Log("Player entered vision cone");
-            enemyControllerScript.playerDetected();
-        }
-    }
-
-    private void OnCollisionExit2D(Collision2D collision)
-    {
-        Debug.Log("Player exited the vision cone");
-        enemyControllerScript.playerLost();
+        checkPlayerVisibility(collision);
     }
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        Debug.Log("Player exited the vision cone");
-        enemyControllerScript.playerLost();
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            //Debug.Log("Player exited the vision cone");
+            enemyControllerScript.setVisionConeDetection(false);
+        }
+    }
+
+    //Checks if the collision object is the player
+    //If it is the player, checks if the player is visible by calling isPlayerVisible
+    private void checkPlayerVisibility(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            PlayerController playerControllerScript = collision.GetComponent<PlayerController>();
+
+            if (playerControllerScript != null)
+            {
+                //Is true is either conditions
+                bool detected;
+
+                if (playerControllerScript.isPlayerVisible() || enemyControllerScript.getIsPlayerDetected() || enemyControllerScript.getIsSearchingForPlayer())
+                {
+                    detected = true;
+                }
+                else
+                {
+                    detected = false;
+                }
+
+                enemyControllerScript.setVisionConeDetection(detected);
+            }
+        }
+    }
+
+    //Updates the vision cone color based on the enemy's awareness
+    private void updateVisionColor()
+    {
+        if (enemyControllerScript.getIsPlayerDetected() ||enemyControllerScript.getIsSearchingForPlayer())
+        {
+            spriteRenderer.color = detectedColor;
+        }
+        else
+        {
+            spriteRenderer.color = undetectedColor;
+        }
     }
 }
