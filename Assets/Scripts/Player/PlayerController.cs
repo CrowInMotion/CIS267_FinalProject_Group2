@@ -1,7 +1,10 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerController : MonoBehaviour
 {
+
 
     [Header("Movement Settings")]
     public float moveSpeed;
@@ -12,12 +15,19 @@ public class PlayerController : MonoBehaviour
 
     private bool isVisible;
 
+    //variables related to combat
+    [Header("Combat Settings")]
+    public int maxHealth;
+    public int currentHealth;
+    private bool canTakeDamage = true;
+
     //Attached to player
     //Handles physics to move player up, down, left, and right
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         isVisible = false;
+        currentHealth = maxHealth;
     }
 
     //Get player movement here
@@ -31,6 +41,14 @@ public class PlayerController : MonoBehaviour
 
         moveInput = new Vector2(moveX, moveY).normalized;
         moveVelocity = moveInput * moveSpeed;
+
+        //damage test
+        if (Input.GetKeyDown(KeyCode.H))
+        {
+            takeDamage(1);
+
+            Debug.Log("Current Health: " + currentHealth);
+        }
     }
 
 
@@ -80,11 +98,51 @@ public class PlayerController : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision)
     {
 
+        //enemy collision detection. currently its for taking damage but that could be moved to
+        //the enemy and this made into dealing damage if we want
+        if(collision.gameObject.CompareTag("Enemy"))
+        {
+            //Debug.Log("You were attacked");
+            takeDamage(1);
+        }
+
     }
 
     private void OnCollisionExit2D(Collision2D collision)
     {
 
     }
+
+    //Combat related functions
+    private void takeDamage(int amount)
+    {
+        if(!canTakeDamage)
+        {
+            return;
+        }
+
+        currentHealth -= amount;
+        
+        checkDeath();
+        StartCoroutine(damageCooldown());
+    }
+
+    private void checkDeath()
+    {
+        if(currentHealth <= 0)
+        {
+            //death
+            Debug.Log("YOU DIED");
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+    }
+
+    private IEnumerator damageCooldown()
+    {
+        canTakeDamage = false;
+        yield return new WaitForSeconds(1);
+        canTakeDamage = true;
+    }
+
 
 }
