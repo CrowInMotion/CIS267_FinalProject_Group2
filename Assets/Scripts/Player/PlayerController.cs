@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -21,6 +22,12 @@ public class PlayerController : MonoBehaviour
     public int currentHealth;
     private bool canTakeDamage = true;
 
+    //variables related to items
+    private CollectableController collController;
+    public int gold = 0;
+    //placeholder for inventory testing. can be made more intricate in the future if needed
+    public int healthPotions = 0;
+
     //Attached to player
     //Handles physics to move player up, down, left, and right
     void Start()
@@ -28,6 +35,7 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         isVisible = false;
         currentHealth = maxHealth;
+        collController = GetComponent<CollectableController>();
     }
 
     //Get player movement here
@@ -49,6 +57,7 @@ public class PlayerController : MonoBehaviour
 
             Debug.Log("Current Health: " + currentHealth);
         }
+        drinkPotion();
     }
 
 
@@ -84,6 +93,8 @@ public class PlayerController : MonoBehaviour
             Debug.Log("Player entered torchlight");
             isVisible = true;
         }
+
+        
     }
 
     private void OnTriggerExit2D(Collider2D collision)
@@ -127,6 +138,12 @@ public class PlayerController : MonoBehaviour
         StartCoroutine(damageCooldown());
     }
 
+    public void heal(int h)
+    {
+        currentHealth += h;
+        Debug.Log("Current Health: " + currentHealth);
+    }
+
     private void checkDeath()
     {
         if(currentHealth <= 0)
@@ -144,5 +161,27 @@ public class PlayerController : MonoBehaviour
         canTakeDamage = true;
     }
 
+    //Item related functions
+    public void addGold(int g)
+    {
+        gold += g;
+    }
+
+    public void addHealthPotion()
+    {
+        healthPotions++;
+    }
+
+    private void drinkPotion()
+    {
+        if (Input.GetKeyDown(KeyCode.Q))
+        {
+            if(healthPotions > 0)
+            {
+                healthPotions--;
+                heal(2);
+            }
+        }
+    }
 
 }

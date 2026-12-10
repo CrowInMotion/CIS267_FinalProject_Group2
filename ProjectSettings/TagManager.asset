@@ -6,6 +6,9 @@ TagManager:
   tags:
   - Light
   - Enemy
+  - Healing
+  - Gold
+  - Potion
   layers:
   - Default
   - TransparentFX
