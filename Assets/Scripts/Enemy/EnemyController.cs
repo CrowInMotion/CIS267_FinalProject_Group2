@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class EnemyController : MonoBehaviour
 {
+    //Movement and rotation variables
     private Transform target;
     private Transform visionPivot;
     private Vector2 startPosition;
@@ -10,17 +11,22 @@ public class EnemyController : MonoBehaviour
 
     private bool startFlipX;
     public float moveSpeed;
+
+    //Health variables
     public float health;
 
+    //Animations and sprite variables
     private Animator animator;
     private SpriteRenderer spriteRenderer;
 
+    //Bools
     private bool isDead;
     private bool isPlayerDetected;
     private bool isSearchingForPlayer;
     private bool isPlayerInCloseRange;
     private bool isPlayerInVisionCone;
 
+    //Variables based on time
     public float searchTimer;
     private float timer = 0f;
 

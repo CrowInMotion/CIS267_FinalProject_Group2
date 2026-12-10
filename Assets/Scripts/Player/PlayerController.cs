@@ -1,20 +1,23 @@
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem.Processors;
 using UnityEngine.SceneManagement;
 
 public class PlayerController : MonoBehaviour
 {
-
-
     [Header("Movement Settings")]
     public float moveSpeed;
-
     private Rigidbody2D rb;
     private Vector2 moveInput;
     private Vector2 moveVelocity;
 
+    //Variables related to player status
+    private bool isDead;
     private bool isVisible;
+
+    //Variables related to animations
+    private Animator animator;
 
     //variables related to combat
     [Header("Combat Settings")]
@@ -33,31 +36,30 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        isVisible = false;
         currentHealth = maxHealth;
         collController = GetComponent<CollectableController>();
+        animator = GetComponent<Animator>();
+        isDead = false;
+        isVisible = false;
     }
 
     //Get player movement here
     //We will use update to get user input
     void Update()
     {
-        //Get input from the user
-        float moveX = Input.GetAxisRaw("Horizontal");
-        float moveY = Input.GetAxisRaw("Vertical");
-        //flipSprite(moveX);
-
-        moveInput = new Vector2(moveX, moveY).normalized;
-        moveVelocity = moveInput * moveSpeed;
-
-        //damage test
-        if (Input.GetKeyDown(KeyCode.H))
+        if(!isDead)
         {
-            takeDamage(1);
+            movePlayer();
 
-            Debug.Log("Current Health: " + currentHealth);
+            //damage test
+            if (Input.GetKeyDown(KeyCode.H))
+            {
+                takeDamage(1);
+
+                Debug.Log("Current Health: " + currentHealth);
+            }
+            drinkPotion();
         }
-        drinkPotion();
     }
 
 
@@ -66,6 +68,27 @@ public class PlayerController : MonoBehaviour
     {
         //Apply the physics to the player
         rb.linearVelocity = moveVelocity;
+    }
+
+    private void movePlayer()
+    {
+        //Get input from the user
+        float moveX = Input.GetAxisRaw("Horizontal");
+        float moveY = Input.GetAxisRaw("Vertical");
+        flipSprite(moveX);
+
+        //Change animation depending on if player is currently moving
+        if (moveX != 0 || moveY != 0)
+        {
+            animator.SetBool("isWalking", true);
+        }
+        else
+        {
+            animator.SetBool("isWalking", false);
+        }
+
+        moveInput = new Vector2(moveX, moveY).normalized;
+        moveVelocity = moveInput * moveSpeed;
     }
 
     private void flipSprite(float moveX)
@@ -150,7 +173,17 @@ public class PlayerController : MonoBehaviour
         {
             //death
             Debug.Log("YOU DIED");
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+
+            //Allows the death animation to play even if time stops
+            animator.updateMode = AnimatorUpdateMode.UnscaledTime;
+            animator.SetBool("isDead", true);
+
+            isDead = true;
+
+            //Time is stopped which prompts GUIButtonHandler to show the menu
+            Time.timeScale = 0f;
+
+            //SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
     }
 
