@@ -113,7 +113,7 @@ public class PlayerController : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Light"))
         {
-            Debug.Log("Player entered torchlight");
+            Debug.Log("Player entered light");
             isVisible = true;
         }
 
@@ -124,7 +124,7 @@ public class PlayerController : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Light"))
         {
-            Debug.Log("Player exited torchlight");
+            Debug.Log("Player exited light");
             isVisible = false;
         }
     }
