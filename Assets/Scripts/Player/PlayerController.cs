@@ -8,6 +8,13 @@ public class PlayerController : MonoBehaviour
 {
     [Header("Movement Settings")]
     public float moveSpeed;
+    private float originalMoveSpeed;
+
+    [Header("Boost Settings")]
+    public float speedBoostMultiplier = 2f;
+    public float damageBoostMultiplier = 2f;
+    public bool isSpeedBoosted = false;
+    public bool isDamageBoosted = false;
     private Rigidbody2D rb;
     private Vector2 moveInput;
     private Vector2 moveVelocity;
@@ -41,6 +48,7 @@ public class PlayerController : MonoBehaviour
         animator = GetComponent<Animator>();
         isDead = false;
         isVisible = false;
+        originalMoveSpeed = moveSpeed;
     }
 
     //Get player movement here
@@ -150,20 +158,38 @@ public class PlayerController : MonoBehaviour
     //Combat related functions
     private void takeDamage(int amount)
     {
-        if(!canTakeDamage)
+        if (!canTakeDamage || isDead)
         {
             return;
         }
 
         currentHealth -= amount;
-        
+
+        if (currentHealth < 0)
+        {
+            currentHealth = 0;
+        }
+
+        Debug.Log("Player took damage: " + amount);
+        Debug.Log("Current Health: " + currentHealth);
+
         checkDeath();
-        StartCoroutine(damageCooldown());
+
+        if (!isDead)
+        {
+            StartCoroutine(damageCooldown());
+        }
     }
 
     public void heal(int h)
     {
         currentHealth += h;
+
+        if (currentHealth > maxHealth)
+        {
+            currentHealth = maxHealth;
+        }
+
         Debug.Log("Current Health: " + currentHealth);
     }
 
@@ -216,5 +242,47 @@ public class PlayerController : MonoBehaviour
             }
         }
     }
+    public void speedBoost(float duration)
+    {
+        if (!isSpeedBoosted)
+        {
+            StartCoroutine(speedBoostTimer(duration));
+        }
+    }
 
+    private IEnumerator speedBoostTimer(float duration)
+    {
+        isSpeedBoosted = true;
+
+        moveSpeed = originalMoveSpeed * speedBoostMultiplier;
+
+        Debug.Log("Speed Boost Activated!");
+
+        yield return new WaitForSeconds(duration);
+
+        moveSpeed = originalMoveSpeed;
+        isSpeedBoosted = false;
+
+        Debug.Log("Speed Boost Ended!");
+    }
+    public void damageBoost(float duration)
+    {
+        if (!isDamageBoosted)
+        {
+            StartCoroutine(damageBoostTimer(duration));
+        }
+    }
+
+    private IEnumerator damageBoostTimer(float duration)
+    {
+        isDamageBoosted = true;
+
+        Debug.Log("Damage Boost Activated!");
+
+        yield return new WaitForSeconds(duration);
+
+        isDamageBoosted = false;
+
+        Debug.Log("Damage Boost Ended!");
+    }
 }

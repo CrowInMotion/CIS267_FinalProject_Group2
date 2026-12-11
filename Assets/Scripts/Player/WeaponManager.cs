@@ -9,6 +9,7 @@ public class WeaponManager : MonoBehaviour
         public Sprite weaponSprite;
         public float hitRate;
         public float damage;
+        public float attackRange;
     }
 
     [SerializeField]
@@ -116,10 +117,12 @@ public class WeaponManager : MonoBehaviour
             return;
         }
 
-        //Temporary until attack animations and damage are actually implemented
+        //Displays the weapon attack information
         Debug.Log("Attacking with: " + currentWeapon.weaponName);
         Debug.Log("Damage: " + currentWeapon.damage);
+        Debug.Log("Attack Range: " + currentWeapon.attackRange);
 
+        //Sets the cooldown based on the equipped weapon
         attackTimer = currentWeapon.hitRate;
     }
 }

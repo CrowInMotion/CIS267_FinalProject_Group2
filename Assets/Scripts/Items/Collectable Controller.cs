@@ -7,6 +7,8 @@ public class CollectableController : MonoBehaviour
     private GameObject player;
     private PlayerController playerController;
     private Rigidbody2D rb;
+    public float speedBoostDuration = 5f;
+    public float damageBoostDuration = 5f;
 
 
     void Start()
@@ -25,22 +27,39 @@ public class CollectableController : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (gameObject.CompareTag("Healing") && collision.gameObject.CompareTag("Player"))
+        if (!collision.gameObject.CompareTag("Player"))
+        {
+            return;
+        }
+
+        if (gameObject.CompareTag("Healing"))
         {
             playerController.heal(1);
-            Destroy(this.gameObject);
+            Destroy(gameObject);
         }
 
-        if(gameObject.CompareTag("Gold") && collision.gameObject.CompareTag("Player"))
+        else if (gameObject.CompareTag("Gold"))
         {
             playerController.addGold(1);
-            Destroy(this.gameObject);
+            Destroy(gameObject);
         }
 
-        if(gameObject.CompareTag("Potion") && collision.gameObject.CompareTag("Player"))
+        else if (gameObject.CompareTag("Potion"))
         {
             playerController.addHealthPotion();
-            Destroy(this.gameObject);
+            Destroy(gameObject);
+        }
+
+        else if (gameObject.CompareTag("SpeedBoost"))
+        {
+            playerController.speedBoost(speedBoostDuration);
+            Destroy(gameObject);
+        }
+
+        else if (gameObject.CompareTag("DamageBoost"))
+        {
+            playerController.damageBoost(damageBoostDuration);
+            Destroy(gameObject);
         }
     }
 }
