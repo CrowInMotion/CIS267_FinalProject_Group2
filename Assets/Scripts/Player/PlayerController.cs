@@ -1,8 +1,5 @@
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem.Processors;
-using UnityEngine.SceneManagement;
 
 public class PlayerController : MonoBehaviour
 {
@@ -143,14 +140,6 @@ public class PlayerController : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision)
     {
 
-        //enemy collision detection. currently its for taking damage but that could be moved to
-        //the enemy and this made into dealing damage if we want
-        if(collision.gameObject.CompareTag("Enemy"))
-        {
-            //Debug.Log("You were attacked");
-            takeDamage(1);
-        }
-
     }
 
     private void OnCollisionExit2D(Collision2D collision)
@@ -174,12 +163,14 @@ public class PlayerController : MonoBehaviour
         }
 
         Debug.Log("Player took damage: " + amount);
-        StartCoroutine(damageFlash());
         Debug.Log("Current Health: " + currentHealth);
+
         checkDeath();
 
         if (!isDead)
         {
+            //Only flashes if player survived the attack
+            StartCoroutine(damageFlash());
             StartCoroutine(damageCooldown());
         }
     }
@@ -203,16 +194,25 @@ public class PlayerController : MonoBehaviour
             //death
             Debug.Log("YOU DIED");
 
+            isDead = true;
+
+            //Ensures the player sprite is visible upon death
+            spriteRenderer.enabled = true;
+
+            //Stops player movement
+            moveVelocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
+
+            //Hides the equipped weapon
+            transform.Find("WeaponHoldPoint").gameObject.SetActive(false);
+
             //Allows the death animation to play even if time stops
             animator.updateMode = AnimatorUpdateMode.UnscaledTime;
+            animator.SetBool("isWalking", false);
             animator.SetBool("isDead", true);
-
-            isDead = true;
 
             //Time is stopped which prompts GUIButtonHandler to show the menu
             Time.timeScale = 0f;
-
-            //SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
     }
 
@@ -297,7 +297,7 @@ public class PlayerController : MonoBehaviour
     {
         spriteRenderer.enabled = false;
 
-        yield return new WaitForSeconds(flashDuration);
+        yield return new WaitForSecondsRealtime(flashDuration);
 
         spriteRenderer.enabled = true;
     }

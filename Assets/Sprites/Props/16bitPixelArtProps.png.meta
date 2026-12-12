@@ -466,7 +466,7 @@ TextureImporter:
       name: Treasure Chest 01
       rect:
         serializedVersion: 2
-        x: 27
+        x: 23
         y: 1
         width: 14
         height: 10
@@ -532,12 +532,12 @@ TextureImporter:
       name: Torch 03
       rect:
         serializedVersion: 2
-        x: 17
+        x: 15
         y: 1
         width: 6
         height: 10
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -554,12 +554,12 @@ TextureImporter:
       name: Torch 02
       rect:
         serializedVersion: 2
-        x: 9
+        x: 7
         y: 1
         width: 6
         height: 10
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -576,9 +576,31 @@ TextureImporter:
       name: Torch 01
       rect:
         serializedVersion: 2
-        x: 1
+        x: 0
         y: 1
-        width: 6
+        width: 4
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7159d1c9d0c49884abeafd1b35367552
+      internalID: 502755479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Treasure Chest 02
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 1
+        width: 14
         height: 10
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -588,8 +610,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7159d1c9d0c49884abeafd1b35367552
-      internalID: 502755479
+      spriteID: dc14f6844a15af84b8c17ffa30da8993
+      internalID: -1562980999
       vertices: []
       indices: 
       edges: []
@@ -628,6 +650,7 @@ TextureImporter:
       Torch 02: 419842858
       Torch 03: 585873357
       Treasure Chest 01: 8898854133668455369
+      Treasure Chest 02: -1562980999
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

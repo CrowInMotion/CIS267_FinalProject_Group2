@@ -4,6 +4,7 @@ public class VisionConeChecker : MonoBehaviour
 {
     public Color detectedColor = Color.red;
     public Color undetectedColor = Color.yellow;
+    public Color searchingColor = Color.orange;
 
     private EnemyController enemyControllerScript;
     private SpriteRenderer spriteRenderer;
@@ -49,10 +50,15 @@ public class VisionConeChecker : MonoBehaviour
 
             if (playerControllerScript != null)
             {
-                //Is true is either conditions
                 bool detected;
 
-                if (playerControllerScript.isPlayerVisible() || enemyControllerScript.getIsPlayerDetected() || enemyControllerScript.getIsSearchingForPlayer())
+                //Checks if a wall is obstructing vision
+                if (!enemyControllerScript.hasLineOfSight(
+                    collision.transform.position))
+                {
+                    detected = false;
+                }
+                else if (playerControllerScript.isPlayerVisible() || enemyControllerScript.getIsPlayerDetected() || enemyControllerScript.getIsSearchingForPlayer())
                 {
                     detected = true;
                 }
@@ -69,10 +75,16 @@ public class VisionConeChecker : MonoBehaviour
     //Updates the vision cone color based on the enemy's awareness
     private void updateVisionColor()
     {
-        if (enemyControllerScript.getIsPlayerDetected() ||enemyControllerScript.getIsSearchingForPlayer())
+        if (enemyControllerScript.getIsPlayerDetected())
         {
             spriteRenderer.color = detectedColor;
         }
+
+        else if (enemyControllerScript.getIsSearchingForPlayer())
+        {
+            spriteRenderer.color = searchingColor;
+        }
+
         else
         {
             spriteRenderer.color = undetectedColor;

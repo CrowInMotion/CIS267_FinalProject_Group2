@@ -4,29 +4,34 @@ public class CloseRangeVisionController : MonoBehaviour
 {
     private EnemyController enemyControllerScript;
 
-    //Attached to CloseRangeVision as a child of the VisionPoint and Enemy
     void Start()
     {
         enemyControllerScript = GetComponentInParent<EnemyController>();
     }
 
-
-    //Close range vision is always active, so no need to check if the player is visible
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("Player"))
-        {
-            //Debug.Log("Player entered close-range vision");
-            enemyControllerScript.setCloseRangeDetection(true);
-        }
+        checkPlayerDetection(collision);
+    }
+
+    private void OnTriggerStay2D(Collider2D collision)
+    {
+        checkPlayerDetection(collision);
     }
 
     private void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            //Debug.Log("Player exited close-range vision");
             enemyControllerScript.setCloseRangeDetection(false);
+        }
+    }
+
+    private void checkPlayerDetection(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            enemyControllerScript.setCloseRangeDetection(enemyControllerScript.hasLineOfSight(collision.transform.position));
         }
     }
 }

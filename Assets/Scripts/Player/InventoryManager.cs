@@ -31,18 +31,20 @@ public class InventoryManager : MonoBehaviour
     [SerializeField] 
     private Sprite unselectedSlotSprite;
 
-    //Hotbar color varaibles
-    [SerializeField] 
-    private Color selectedColor = Color.white;
-    [SerializeField] 
-    private Color unselectedColor = Color.gray;
-
     //Slot 0 is always selected first
     private int selectedSlot = 0;
 
+    private WeaponManager weaponManagerScript;
+
     void Start()
     {
+        weaponManagerScript = GetComponent<WeaponManager>();
+
         updateSlotSelection();
+        updateSlotIcons();
+
+        //Adds and equips the player's starting weapon
+        addItem("Dagger", weaponManagerScript.getWeaponIcon("Dagger"), ItemType.Weapon);
     }
 
     void Update()
@@ -85,20 +87,18 @@ public class InventoryManager : MonoBehaviour
 
     }
 
-
-
+    //Selected and unselected slots are updated with the colors set in inspector
     private void selectSlot(int slot)
     {
         selectedSlot = slot;
 
         updateSlotSelection();
+        equipSelectedItem();
 
-        //Testing each slot
         Debug.Log("Selected Slot: " + (selectedSlot + 1));
     }
 
-
-    //Selected and unselected slots are updated with the colors set in inspector
+    //Updates the hotbar sprites based on the selected slot
     private void updateSlotSelection()
     {
         for (int i = 0; i < slotBackgrounds.Length; i++)
@@ -110,6 +110,47 @@ public class InventoryManager : MonoBehaviour
             else
             {
                 slotBackgrounds[i].sprite = unselectedSlotSprite;
+            }
+        }
+    }
+
+    private void equipSelectedItem()
+    {
+        InventorySlot item = hotbar[selectedSlot];
+
+        //Checks if the selected slot is empty
+        if (item == null || string.IsNullOrEmpty(item.itemName))
+        {
+            weaponManagerScript.unequipWeapon();
+            return;
+        }
+
+        //Checks if the selected item is a weapon
+        if (item.itemType == ItemType.Weapon)
+        {
+            weaponManagerScript.equipWeapon(item.itemName);
+        }
+        else
+        {
+            weaponManagerScript.unequipWeapon();
+        }
+    }
+
+    //Updates the item icons displayed in the hotbar
+    private void updateSlotIcons()
+    {
+        for (int i = 0; i < hotbar.Length; i++)
+        {
+            if (hotbar[i] != null &&
+                !string.IsNullOrEmpty(hotbar[i].itemName))
+            {
+                slotIcons[i].sprite = hotbar[i].itemSprite;
+                slotIcons[i].enabled = true;
+            }
+            else
+            {
+                slotIcons[i].sprite = null;
+                slotIcons[i].enabled = false;
             }
         }
     }
@@ -128,6 +169,14 @@ public class InventoryManager : MonoBehaviour
                 hotbar[i].itemSprite = itemSprite;
                 hotbar[i].itemType = itemType;
 
+                updateSlotIcons();
+
+                //Equips the item if it was added to the selected slot
+                if (i == selectedSlot)
+                {
+                    equipSelectedItem();
+                }
+
                 //Return true is the item was added successfully
                 return true;
             }
@@ -142,5 +191,12 @@ public class InventoryManager : MonoBehaviour
     public void removeItem(int slot)
     {
         hotbar[slot] = new InventorySlot();
+
+        updateSlotIcons();
+
+        if (slot == selectedSlot)
+        {
+            equipSelectedItem();
+        }
     }
 }

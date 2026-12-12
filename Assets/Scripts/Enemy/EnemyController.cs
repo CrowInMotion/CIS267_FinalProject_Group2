@@ -2,15 +2,21 @@ using UnityEngine;
 
 public class EnemyController : MonoBehaviour
 {
-    //Movement and rotation variables
+    //Enemy search varaibles
     private Transform target;
     private Transform visionPivot;
     private Vector2 startPosition;
     private Vector3 startRotation;
     private Vector3 startVisionRotation;
+    private Vector2 lastKnownPosition;
 
     private bool startFlipX;
     public float moveSpeed;
+
+    //Collision variables
+    private Rigidbody2D rb;
+    [SerializeField]
+    private LayerMask wallLayer;
 
     //Health variables
     public float health;
@@ -38,6 +44,8 @@ public class EnemyController : MonoBehaviour
     //Attached to the enemy
     void Start()
     {
+        rb = GetComponent<Rigidbody2D>();
+
         //Get a reference to the player
         target = GameObject.FindGameObjectWithTag("Player").transform;
 
@@ -70,45 +78,46 @@ public class EnemyController : MonoBehaviour
         {
             return;
         }
-        if (isPlayerInCloseRange)
+        //Updates attack cooldown
+        if (attackTimer > 0f)
         {
             attackTimer -= Time.deltaTime;
+        }
 
+        //Only attacks if the player is detected and within close range
+        if (isPlayerInCloseRange && isPlayerDetected)
+        {
             if (attackTimer <= 0f)
             {
                 attackPlayer();
                 attackTimer = attackCooldown;
             }
+        }
+    }
 
+    void FixedUpdate()
+    {
+        if (isDead)
+        {
+            rb.linearVelocity = Vector2.zero;
             return;
         }
+
         if (isPlayerDetected)
         {
             moveTowardsPlayer();
         }
-
-        //Timer for how long the enemy searches for the player
         else if (isSearchingForPlayer)
         {
-            timer += Time.deltaTime;
-
-            if (timer >= searchTimer)
-            {
-                timer = 0f;
-                isSearchingForPlayer = false;
-                //Debug.Log("Enemy stopped searching for player");
-            }
-
-            else
-            {
-                moveTowardsPlayer();
-            }
+            searchForPlayer();
         }
-
-        //If enemy is not chasing or searching, return to start position
-        else if (Vector2.Distance(transform.position, startPosition) > 0.001f)
+        else if (Vector2.Distance(rb.position, startPosition) > 0.001f)
         {
             resetPosition();
+        }
+        else
+        {
+            rb.linearVelocity = Vector2.zero;
         }
     }
 
@@ -116,34 +125,95 @@ public class EnemyController : MonoBehaviour
     {
         if (target == null)
         {
+            rb.linearVelocity = Vector2.zero;
             return;
         }
 
-        //Enemy faces the player
-        faceTarget(target.position);
+        //Stores the player's last known position
+        lastKnownPosition = target.position;
+
+        //Direction to move is based off last known position and enemy current position
+        Vector2 direction = (lastKnownPosition - rb.position).normalized;
+
+        //Enemy faces the last known position of the player
+        faceTarget(lastKnownPosition);
 
         //Enemy moves towards the player
-        transform.position = Vector2.MoveTowards(transform.position, target.position, moveSpeed * Time.deltaTime);
+        rb.linearVelocity = direction * moveSpeed;
     }
 
+    //Enemy searches for the player
+    private void searchForPlayer()
+    {
+        timer += Time.fixedDeltaTime;
+
+        if (timer >= searchTimer)
+        {
+            timer = 0f;
+            isSearchingForPlayer = false;
+            rb.linearVelocity = Vector2.zero;
+        }
+        else
+        {
+            moveTowardsLastKnownPosition();
+        }
+    }
+
+    //Enemy moves towards the last known position of the player
+    private void moveTowardsLastKnownPosition()
+    {
+        Vector2 direction = lastKnownPosition - rb.position;
+
+        if (direction.magnitude > 0.05f)
+        {
+            faceTarget(lastKnownPosition);
+
+            rb.linearVelocity = Vector2.ClampMagnitude(direction / Time.fixedDeltaTime, moveSpeed);
+        }
+        else
+        {
+            rb.linearVelocity = Vector2.zero;
+        }
+    }
+
+    //Enemy returns to start position after losing sight of the player
     private void resetPosition()
     {
         Debug.Log("Enemy is resetting their position");
 
-        //Enemy faces their start position
-        faceTarget(startPosition);
+        Vector2 direction = startPosition - rb.position;
 
-        //Enemy moves back to their start position
-        transform.position = Vector2.MoveTowards(transform.position,startPosition,moveSpeed * Time.deltaTime);
-
-        //Enemy position, rotation, vision cone direction, and sprite are reset to their start positions
-        if (Vector2.Distance(transform.position, startPosition) <= 0.001f)
+        if (direction.magnitude <= 0.05f)
         {
-            transform.position = startPosition;
+            rb.linearVelocity = Vector2.zero;
+            rb.position = startPosition;
+
             transform.eulerAngles = startRotation;
             visionPivot.localEulerAngles = startVisionRotation;
             spriteRenderer.flipX = startFlipX;
         }
+
+        else
+        {
+            //Enemy faces their start position
+            faceTarget(startPosition);
+
+            //Enemy moves back to their start position
+            rb.linearVelocity = Vector2.ClampMagnitude(direction / Time.fixedDeltaTime, moveSpeed);
+        }
+    }
+
+    public bool hasLineOfSight(Vector2 playerPosition)
+    {
+        RaycastHit2D hit = Physics2D.Linecast(transform.position,playerPosition,wallLayer);
+
+        //Checks if a wall is obstructing the enemy's vision
+        if (hit.collider != null)
+        {
+            return false;
+        }
+
+        return true;
     }
 
     //Called when player enters the vision colliders
@@ -152,12 +222,16 @@ public class EnemyController : MonoBehaviour
         isPlayerDetected = true;
         isSearchingForPlayer = false;
         timer = 0f;
+
+        if (target != null)
+        {
+            lastKnownPosition = target.position;
+        }
     }
 
     //Called when player exits the vision colliders
     public void playerLost()
     {
-        //Only triggers search if the player was detected
         if (isPlayerDetected)
         {
             isSearchingForPlayer = true;
@@ -166,7 +240,6 @@ public class EnemyController : MonoBehaviour
 
             Debug.Log("Enemy is searching for player");
         }
-
     }
 
     public bool getIsPlayerDetected()
@@ -279,7 +352,12 @@ public class EnemyController : MonoBehaviour
     }
     private void attackPlayer()
     {
-        if (target == null)
+        if (target == null || isDead)
+        {
+            return;
+        }
+
+        if (!isPlayerInCloseRange || !isPlayerDetected)
         {
             return;
         }

@@ -7,6 +7,7 @@ public class WeaponManager : MonoBehaviour
     {
         public string weaponName;
         public Sprite weaponSprite;
+        public Sprite weaponIcon;
         public float hitRate;
         public float damage;
         public float attackRange;
@@ -23,45 +24,16 @@ public class WeaponManager : MonoBehaviour
 
     private float attackTimer = 0f;
 
-
-    void Start()
+    private void Awake()
     {
         weaponSpriteRenderer = weaponHoldPoint.GetComponent<SpriteRenderer>();
-
-        equipWeapon("Dagger");
     }
 
     void Update()
     {
-        //This is for testing weapon changes
-        //KeyCode.Alpha0 through KeyCode.Alpha9 represent the number keys at the top of the keyboard 
-        if (Input.GetKeyDown(KeyCode.Alpha1))
+        if (attackTimer > 0f)
         {
-            equipWeapon("Dagger");
-        }
-        else if (Input.GetKeyDown(KeyCode.Alpha2))
-        {
-            equipWeapon("Club");
-        }
-        else if (Input.GetKeyDown(KeyCode.Alpha3))
-        {
-            equipWeapon("Dirt Jar");
-        }
-        else if (Input.GetKeyDown(KeyCode.Alpha4))
-        {
-            equipWeapon("Slingshot");
-        }
-        else if (Input.GetKeyDown(KeyCode.Alpha5))
-        {
-            equipWeapon("Sword");
-        }
-
-        //For testing purposes only
-        //Pressing 0 will unequip the weapon
-        //Not needed on full release, dagge will be default
-        else if (Input.GetKeyDown(KeyCode.Alpha0))
-        {
-            unequipWeapon();
+            attackTimer -= Time.deltaTime;
         }
 
         if (attackTimer > 0f)
@@ -73,7 +45,6 @@ public class WeaponManager : MonoBehaviour
         {
             attack();
         }
-
     }
 
     //This will be called when switching a weapon in the hotbar
@@ -94,7 +65,20 @@ public class WeaponManager : MonoBehaviour
 
         Debug.LogWarning("Weapon not found: " + weaponName);
     }
-    
+
+    public Sprite getWeaponIcon(string weaponName)
+    {
+        foreach (WeaponSettings weapon in weapons)
+        {
+            if (weapon.weaponName == weaponName)
+            {
+                return weapon.weaponIcon;
+            }
+        }
+
+        return null;
+    }
+
     //For testing purposes only
     //Unequips current weapon
     public void unequipWeapon()
