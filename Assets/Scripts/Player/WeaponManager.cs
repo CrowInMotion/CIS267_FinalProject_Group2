@@ -83,7 +83,7 @@ public class WeaponManager : MonoBehaviour
         {
             if (weapon.weaponName == weaponName)
             {
-                //Sprite is updated with the weapon when correlating hotbar slot is clicked
+                //Weapon sprite is added to played when correlating hotbar slot is clicked
                 currentWeapon = weapon;
                 weaponSpriteRenderer.sprite = currentWeapon.weaponSprite;
 

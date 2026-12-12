@@ -26,6 +26,10 @@ public class InventoryManager : MonoBehaviour
     private Image[] slotBackgrounds = new Image[5];
     [SerializeField] 
     private Image[] slotIcons = new Image[5];
+    [SerializeField] 
+    private Sprite selectedSlotSprite;
+    [SerializeField] 
+    private Sprite unselectedSlotSprite;
 
     //Hotbar color varaibles
     [SerializeField] 
@@ -101,11 +105,11 @@ public class InventoryManager : MonoBehaviour
         {
             if (i == selectedSlot)
             {
-                slotBackgrounds[i].color = selectedColor;
+                slotBackgrounds[i].sprite = selectedSlotSprite;
             }
             else
             {
-                slotBackgrounds[i].color = unselectedColor;
+                slotBackgrounds[i].sprite = unselectedSlotSprite;
             }
         }
     }

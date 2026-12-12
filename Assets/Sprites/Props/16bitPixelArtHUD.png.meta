@@ -1,0 +1,832 @@
+fileFormatVersion: 2
+guid: 89f0fe20695acee47b35226f4bd90c0c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5864457947068798086
+    second: 16bitPixelArtHUD_0
+  - first:
+      213: 8236357831712564215
+    second: 16bitPixelArtHUD_1
+  - first:
+      213: -7512529582980618824
+    second: 16bitPixelArtHUD_2
+  - first:
+      213: 4887490941010962265
+    second: 16bitPixelArtHUD_3
+  - first:
+      213: -949449386941403237
+    second: 16bitPixelArtHUD_4
+  - first:
+      213: 3073520935193902119
+    second: 16bitPixelArtHUD_5
+  - first:
+      213: 7137593762059581039
+    second: 16bitPixelArtHUD_6
+  - first:
+      213: 4729025354786828236
+    second: 16bitPixelArtHUD_7
+  - first:
+      213: -1241034825012141542
+    second: 16bitPixelArtHUD_8
+  - first:
+      213: 6080485792607840582
+    second: 16bitPixelArtHUD_9
+  - first:
+      213: -1466518370455727490
+    second: 16bitPixelArtHUD_10
+  - first:
+      213: 2487098797932569352
+    second: 16bitPixelArtHUD_11
+  - first:
+      213: -102368463568474052
+    second: 16bitPixelArtHUD_12
+  - first:
+      213: -5260705229095938421
+    second: 16bitPixelArtHUD_13
+  - first:
+      213: -1839043293679400263
+    second: 16bitPixelArtHUD_14
+  - first:
+      213: -5913375515661235022
+    second: 16bitPixelArtHUD_15
+  - first:
+      213: -5344826578641728926
+    second: 16bitPixelArtHUD_16
+  - first:
+      213: 5146210643798807032
+    second: 16bitPixelArtHUD_17
+  - first:
+      213: 7001427124968360363
+    second: 16bitPixelArtHUD_18
+  - first:
+      213: -6299859536956993690
+    second: 16bitPixelArtHUD_19
+  - first:
+      213: -5442247773816057836
+    second: 16bitPixelArtHUD_20
+  - first:
+      213: 3455680998455868673
+    second: 16bitPixelArtHUD_21
+  - first:
+      213: 8798167008925746017
+    second: 16bitPixelArtHUD_22
+  - first:
+      213: 5954512952211573715
+    second: 16bitPixelArtHUD_23
+  - first:
+      213: -6588432454616514178
+    second: 16bitPixelArtHUD_24
+  - first:
+      213: -1076271750761694160
+    second: 16bitPixelArtHUD_25
+  - first:
+      213: -5887111220915504468
+    second: 16bitPixelArtHUD_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_0
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 66
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7b6fb081924d9ea0800000000000000
+      internalID: -5864457947068798086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_1
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 56
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f3eb325fcb6d4270800000000000000
+      internalID: 8236357831712564215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_2
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 67
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b5a3d9b5222eb790800000000000000
+      internalID: -7512529582980618824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_3
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 56
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 957e5e5ad1bd3d340800000000000000
+      internalID: 4887490941010962265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_4
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 67
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9f252f10d0e2d2f0800000000000000
+      internalID: -949449386941403237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_5
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 67
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72c75ff910757aa20800000000000000
+      internalID: 3073520935193902119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_6
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 56
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f66fa92c5b3dd0360800000000000000
+      internalID: 7137593762059581039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_7
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 66
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccf62e5318fd0a140800000000000000
+      internalID: 4729025354786828236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_8
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 36
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a122345e665f6cee0800000000000000
+      internalID: -1241034825012141542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_9
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 56
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6492332dc99326450800000000000000
+      internalID: 6080485792607840582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_10
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 36
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e72d660ef41e5abe0800000000000000
+      internalID: -1466518370455727490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_11
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 36
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8036214fd23f38220800000000000000
+      internalID: 2487098797932569352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_12
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 36
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c307cccbc60549ef0800000000000000
+      internalID: -102368463568474052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_13
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 36
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8652bf67783ef6b0800000000000000
+      internalID: -5260705229095938421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_14
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 56
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bacca93ed76a76e0800000000000000
+      internalID: -1839043293679400263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_15
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 36
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bc05858c487feda0800000000000000
+      internalID: -5913375515661235022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_16
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 20
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26a4ef97b8c53d5b0800000000000000
+      internalID: -5344826578641728926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_17
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 4
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f156f290530b6740800000000000000
+      internalID: 5146210643798807032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_18
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 20
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba9068000e01a2160800000000000000
+      internalID: 7001427124968360363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_19
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 4
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66f42d411276298a0800000000000000
+      internalID: -6299859536956993690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_20
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 20
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4109806eb704974b0800000000000000
+      internalID: -5442247773816057836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_21
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 4
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10d77022f8b05ff20800000000000000
+      internalID: 3455680998455868673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_22
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 20
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1638499a74e591a70800000000000000
+      internalID: 8798167008925746017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_23
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 4
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3db880f4bfda2a250800000000000000
+      internalID: 5954512952211573715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_24
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 20
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e718debe69f2194a0800000000000000
+      internalID: -6588432454616514178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_25
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 4
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03cbf068b805011f0800000000000000
+      internalID: -1076271750761694160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16bitPixelArtHUD_26
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 20
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caa7d1c2987cc4ea0800000000000000
+      internalID: -5887111220915504468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      16bitPixelArtHUD_0: -5864457947068798086
+      16bitPixelArtHUD_1: 8236357831712564215
+      16bitPixelArtHUD_10: -1466518370455727490
+      16bitPixelArtHUD_11: 2487098797932569352
+      16bitPixelArtHUD_12: -102368463568474052
+      16bitPixelArtHUD_13: -5260705229095938421
+      16bitPixelArtHUD_14: -1839043293679400263
+      16bitPixelArtHUD_15: -5913375515661235022
+      16bitPixelArtHUD_16: -5344826578641728926
+      16bitPixelArtHUD_17: 5146210643798807032
+      16bitPixelArtHUD_18: 7001427124968360363
+      16bitPixelArtHUD_19: -6299859536956993690
+      16bitPixelArtHUD_2: -7512529582980618824
+      16bitPixelArtHUD_20: -5442247773816057836
+      16bitPixelArtHUD_21: 3455680998455868673
+      16bitPixelArtHUD_22: 8798167008925746017
+      16bitPixelArtHUD_23: 5954512952211573715
+      16bitPixelArtHUD_24: -6588432454616514178
+      16bitPixelArtHUD_25: -1076271750761694160
+      16bitPixelArtHUD_26: -5887111220915504468
+      16bitPixelArtHUD_3: 4887490941010962265
+      16bitPixelArtHUD_4: -949449386941403237
+      16bitPixelArtHUD_5: 3073520935193902119
+      16bitPixelArtHUD_6: 7137593762059581039
+      16bitPixelArtHUD_7: 4729025354786828236
+      16bitPixelArtHUD_8: -1241034825012141542
+      16bitPixelArtHUD_9: 6080485792607840582
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
