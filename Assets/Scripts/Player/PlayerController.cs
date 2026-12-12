@@ -229,6 +229,11 @@ public class PlayerController : MonoBehaviour
         gold += g;
     }
 
+    public void subtractGold(int g)
+    {
+        gold -= g;
+    }
+
     public void addHealthPotion()
     {
         healthPotions++;
