@@ -31,6 +31,8 @@ public class PlayerController : MonoBehaviour
     public int maxHealth;
     public int currentHealth;
     private bool canTakeDamage = true;
+    private SpriteRenderer spriteRenderer;
+    public float flashDuration = 0.1f;
 
     //variables related to items
     private CollectableController collController;
@@ -46,6 +48,7 @@ public class PlayerController : MonoBehaviour
         currentHealth = maxHealth;
         collController = GetComponent<CollectableController>();
         animator = GetComponent<Animator>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
         isDead = false;
         isVisible = false;
         originalMoveSpeed = moveSpeed;
@@ -156,7 +159,7 @@ public class PlayerController : MonoBehaviour
     }
 
     //Combat related functions
-    private void takeDamage(int amount)
+    public void takeDamage(int amount)
     {
         if (!canTakeDamage || isDead)
         {
@@ -171,8 +174,8 @@ public class PlayerController : MonoBehaviour
         }
 
         Debug.Log("Player took damage: " + amount);
+        StartCoroutine(damageFlash());
         Debug.Log("Current Health: " + currentHealth);
-
         checkDeath();
 
         if (!isDead)
@@ -284,5 +287,13 @@ public class PlayerController : MonoBehaviour
         isDamageBoosted = false;
 
         Debug.Log("Damage Boost Ended!");
+    }
+    private IEnumerator damageFlash()
+    {
+        spriteRenderer.enabled = false;
+
+        yield return new WaitForSeconds(flashDuration);
+
+        spriteRenderer.enabled = true;
     }
 }

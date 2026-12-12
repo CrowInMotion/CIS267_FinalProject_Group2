@@ -119,8 +119,34 @@ public class WeaponManager : MonoBehaviour
 
         //Displays the weapon attack information
         Debug.Log("Attacking with: " + currentWeapon.weaponName);
-        Debug.Log("Damage: " + currentWeapon.damage);
+
+        float damage = currentWeapon.damage;
+
+        //Check if the player has a damage boost
+        PlayerController playerController = GetComponent<PlayerController>();
+
+        if (playerController != null && playerController.isDamageBoosted)
+        {
+            damage *= playerController.damageBoostMultiplier;
+            Debug.Log("Damage Boost Active!");
+        }
+
+        Debug.Log("Damage: " + damage);
         Debug.Log("Attack Range: " + currentWeapon.attackRange);
+
+        //Find enemies within weapon range
+        Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(weaponHoldPoint.position, currentWeapon.attackRange);
+
+        foreach (Collider2D enemy in hitEnemies)
+        {
+            EnemyController enemyController = enemy.GetComponentInParent<EnemyController>();
+
+            if (enemyController != null)
+            {
+                Debug.Log("Hit enemy!");
+                enemyController.takeDamage(damage);
+            }
+        }
 
         //Sets the cooldown based on the equipped weapon
         attackTimer = currentWeapon.hitRate;

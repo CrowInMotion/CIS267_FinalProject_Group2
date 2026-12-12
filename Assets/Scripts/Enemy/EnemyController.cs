@@ -14,6 +14,11 @@ public class EnemyController : MonoBehaviour
 
     //Health variables
     public float health;
+    
+    //Attack variables
+    public int attackDamage = 1;
+    public float attackCooldown = 1f;
+    private float attackTimer = 0f;
 
     //Animations and sprite variables
     private Animator animator;
@@ -63,6 +68,18 @@ public class EnemyController : MonoBehaviour
     {
         if (isDead)
         {
+            return;
+        }
+        if (isPlayerInCloseRange)
+        {
+            attackTimer -= Time.deltaTime;
+
+            if (attackTimer <= 0f)
+            {
+                attackPlayer();
+                attackTimer = attackCooldown;
+            }
+
             return;
         }
         if (isPlayerDetected)
@@ -200,9 +217,23 @@ public class EnemyController : MonoBehaviour
         }
     }
 
-    private void takeDamage(float damage)
+    public void takeDamage(float damage)
     {
+        if (isDead)
+        {
+            return;
+        }
+
         health -= damage;
+
+        if (health < 0)
+        {
+            health = 0;
+        }
+
+        Debug.Log("Enemy took damage: " + damage);
+        Debug.Log("Enemy health remaining: " + health);
+
         checkIfDead();
     }
 
@@ -244,6 +275,21 @@ public class EnemyController : MonoBehaviour
         else if (direction.x > 0)
         {
             spriteRenderer.flipX = true;
+        }
+    }
+    private void attackPlayer()
+    {
+        if (target == null)
+        {
+            return;
+        }
+
+        PlayerController playerController = target.GetComponent<PlayerController>();
+
+        if (playerController != null)
+        {
+            Debug.Log("Enemy attacks player!");
+            playerController.takeDamage(attackDamage);
         }
     }
 }

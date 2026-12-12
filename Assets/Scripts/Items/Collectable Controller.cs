@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CollectableController : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    //Start is called once before the first execution of Update after the MonoBehaviour is created
 
     private GameObject player;
     private PlayerController playerController;
@@ -18,7 +18,7 @@ public class CollectableController : MonoBehaviour
         playerController = player.GetComponent<PlayerController>();
     }
 
-    // Update is called once per frame
+    //Update is called once per frame
     void Update()
     {
         
