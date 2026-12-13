@@ -25,6 +25,8 @@ public class EnemyController : MonoBehaviour
     public int attackDamage = 1;
     public float attackCooldown = 1f;
     private float attackTimer = 0f;
+    private float attackAnimationTimer = 0f;
+    private float attackAnimationDuration = 0.4f;
 
     //Animations and sprite variables
     private Animator animator;
@@ -81,7 +83,7 @@ public class EnemyController : MonoBehaviour
 
     }
 
-    // Update is called once per frame
+    //Update is called once per frame
     void Update()
     {
         if (isDead)
@@ -93,6 +95,17 @@ public class EnemyController : MonoBehaviour
         if (attackTimer > 0f)
         {
             attackTimer -= Time.deltaTime;
+        }
+
+        //Updates attack animation timer
+        if (attackAnimationTimer > 0f)
+        {
+            attackAnimationTimer -= Time.deltaTime;
+
+            if (attackAnimationTimer <= 0f)
+            {
+                animator.SetBool("isAttacking", false);
+            }
         }
 
         //Only attacks if the player is detected and within close range
@@ -441,6 +454,7 @@ public class EnemyController : MonoBehaviour
         {
             Debug.Log("Enemy attacks player!");
             animator.SetBool("isAttacking", true);
+            attackAnimationTimer = attackAnimationDuration;
             playerController.takeDamage(attackDamage);
         }
     }

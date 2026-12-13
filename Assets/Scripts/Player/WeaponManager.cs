@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class WeaponManager : MonoBehaviour
 {
@@ -131,12 +132,15 @@ public class WeaponManager : MonoBehaviour
         //Find enemies within weapon range
         Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(weaponHoldPoint.position, currentWeapon.attackRange);
 
+        HashSet<EnemyController> damagedEnemies = new HashSet<EnemyController>();
+
         foreach (Collider2D enemy in hitEnemies)
         {
             EnemyController enemyController = enemy.GetComponentInParent<EnemyController>();
 
-            if (enemyController != null)
+            if (enemyController != null && !damagedEnemies.Contains(enemyController))
             {
+                damagedEnemies.Add(enemyController);
                 Debug.Log("Hit enemy!");
                 enemyController.takeDamage(damage);
             }

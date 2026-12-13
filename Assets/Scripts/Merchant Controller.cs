@@ -25,17 +25,32 @@ public class MerchantController : MonoBehaviour
     private itemSettings[] items;
 
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    //Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+
         player = GameObject.FindGameObjectWithTag("Player");
+
+        if (player == null)
+        {
+            Debug.LogError("Merchant could not find the Player!");
+            return;
+        }
+
         playerController = player.GetComponent<PlayerController>();
-        collect = GetComponent<CollectableController>();
         invent = player.GetComponent<InventoryManager>();
+
+        if (playerController == null || invent == null)
+        {
+            Debug.LogError("Player is missing PlayerController or InventoryManager!");
+            return;
+        }
+
+        collect = GetComponent<CollectableController>();
     }
 
-    // Update is called once per frame
+    //Update is called once per frame
     void Update()
     {
         if(playerNear && Input.GetKeyDown(KeyCode.E))
@@ -64,6 +79,12 @@ public class MerchantController : MonoBehaviour
 
     private void openShop()
     {
+        if (shopPanel == null)
+        {
+            Debug.LogError("Merchant shop panel is not assigned!");
+            return;
+        }
+
         Debug.Log("Shop Opened");
         shopPanel.SetActive(true);
     }
@@ -75,13 +96,26 @@ public class MerchantController : MonoBehaviour
 
     public void buyPotion()
     {
-        if (playerController.gold >= 10)
+        if (items == null || items.Length == 0 || items[0] == null)
+        {
+            Debug.LogError("Merchant potion item is not configured!");
+            return;
+        }
+
+        if (playerController.gold < 10)
+        {
+            Debug.Log("Not enough gold to buy a potion!");
+            return;
+        }
+
+        if (invent.addItem(items[0].itemName, items[0].itemSprite, items[0].itemType))
         {
             playerController.subtractGold(10);
-            //playerController.addHealthPotion();
-            invent.addItem(items[0].itemName, items[0].itemSprite, items[0].itemType);
-            Debug.Log("Potion purchased");
+            Debug.Log("Potion purchased successfully!");
+        }
+        else
+        {
+            Debug.Log("Inventory is full!");
         }
     }
-
 }

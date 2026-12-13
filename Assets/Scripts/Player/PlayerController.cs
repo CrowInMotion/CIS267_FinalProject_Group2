@@ -1,8 +1,12 @@
 using System.Collections;
 using UnityEngine;
+using TMPro;
 
 public class PlayerController : MonoBehaviour
 {
+    [SerializeField]
+    private TMP_Text goldText;
+
     [Header("Movement Settings")]
     public float moveSpeed;
     private float originalMoveSpeed;
@@ -227,11 +231,17 @@ public class PlayerController : MonoBehaviour
     public void addGold(int g)
     {
         gold += g;
+        updateGoldUI();
+        Debug.Log("Gold collected! Current gold: " + gold);
     }
-
+    private void updateGoldUI()
+    {
+        goldText.text = "Coin x " + gold;
+    }
     public void subtractGold(int g)
     {
         gold -= g;
+        updateGoldUI();
     }
 
     public void addHealthPotion()

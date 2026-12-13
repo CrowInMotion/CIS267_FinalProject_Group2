@@ -190,6 +190,12 @@ public class InventoryManager : MonoBehaviour
     //Called when trying to remove an item through selling (maybe destroying or dropping?)
     public void removeItem(int slot)
     {
+        if (slot < 0 || slot >= hotbar.Length)
+        {
+            Debug.Log("Invalid inventory slot");
+            return;
+        }
+
         hotbar[slot] = new InventorySlot();
 
         updateSlotIcons();
