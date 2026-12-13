@@ -9,6 +9,15 @@ public class CollectableController : MonoBehaviour
     private Rigidbody2D rb;
     public float speedBoostDuration = 5f;
     public float damageBoostDuration = 5f;
+    [System.Serializable]
+    public class itemSettings
+    {
+        public string itemName;
+        public Sprite itemSprite;
+        public Sprite itemIcon;
+    }
+    [SerializeField]
+    private itemSettings[] items;
 
 
     void Start()

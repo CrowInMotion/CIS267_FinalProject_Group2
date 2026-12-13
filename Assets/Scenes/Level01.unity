@@ -337,7 +337,7 @@ MonoBehaviour:
     damage: 0
     attackRange: 0
   - weaponName: Slingshot
-    weaponSprite: {fileID: 8861285281731111902, guid: 356c0d3ca2f443d4e80964cb2a3d24cd, type: 3}
+    weaponSprite: {fileID: -8307326029943687245, guid: 4a5261935f176d248810f57dfcca2510, type: 3}
     weaponIcon: {fileID: 3073520935193902119, guid: 89f0fe20695acee47b35226f4bd90c0c, type: 3}
     hitRate: 0.5
     damage: 5
@@ -885,12 +885,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 146175639}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.11, y: 2.39, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.053689957, y: 4.83939, z: 0}
   m_LocalScale: {x: 1.0011301, y: 0.95999, z: 1.7}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1003940435}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &146175644
 MonoBehaviour:
@@ -906,6 +906,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CollectableController
   speedBoostDuration: 5
   damageBoostDuration: 5
+  items: []
 --- !u!95 &146175645
 Animator:
   serializedVersion: 7
@@ -23056,8 +23057,8 @@ Transform:
   m_GameObject: {fileID: 397786584}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.01, z: 0}
-  m_LocalScale: {x: 2.2671766, y: 2.145887, z: 1}
+  m_LocalPosition: {x: 0.0763, y: -0.1672, z: 0}
+  m_LocalScale: {x: 2.4197576, y: 2.4602592, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 786768670}
@@ -23170,7 +23171,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ffb006d652d7ac04099d7f3cb1c961fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MerchantController
-  shopPanel: {fileID: 1368976183}
+  shopPanel: {fileID: 1786257546}
+  items:
+  - itemName: Potion
+    itemSprite: {fileID: -3782593798808203486, guid: 356c0d3ca2f443d4e80964cb2a3d24cd, type: 3}
+    itemIcon: {fileID: 8236357831712564215, guid: 89f0fe20695acee47b35226f4bd90c0c, type: 3}
+    itemType: 2
 --- !u!1 &418704534
 GameObject:
   m_ObjectHideFlags: 0
@@ -24928,7 +24934,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 8236357831712564215, guid: 89f0fe20695acee47b35226f4bd90c0c, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -25915,6 +25921,59 @@ MonoBehaviour:
   attackDamage: 1
   attackCooldown: 1
   searchTimer: 4
+--- !u!1 &1003940433
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1003940435}
+  - component: {fileID: 1003940434}
+  m_Layer: 0
+  m_Name: ItemManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1003940434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1003940433}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da5b6b83ae7a65842a471609423eff21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CollectableController
+  speedBoostDuration: 5
+  damageBoostDuration: 5
+  items:
+  - itemName: Potion
+    itemSprite: {fileID: -3782593798808203486, guid: 356c0d3ca2f443d4e80964cb2a3d24cd, type: 3}
+    itemIcon: {fileID: 8236357831712564215, guid: 89f0fe20695acee47b35226f4bd90c0c, type: 3}
+--- !u!4 &1003940435
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1003940433}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.16369, y: -2.44939, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1607695545}
+  - {fileID: 146175643}
+  - {fileID: 1616461925}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1038515133
 GameObject:
   m_ObjectHideFlags: 0
@@ -26184,7 +26243,7 @@ RectTransform:
   m_GameObject: {fileID: 1368976183}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 661530132}
@@ -26715,12 +26774,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1607695542}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.4135, y: -1.4636, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -5.57719, y: 0.9857899, z: 0}
   m_LocalScale: {x: 0.93839383, y: 0.888757, z: 1.1018925}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1003940435}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1607695546
 MonoBehaviour:
@@ -26736,6 +26795,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CollectableController
   speedBoostDuration: 5
   damageBoostDuration: 5
+  items: []
 --- !u!50 &1607695547
 Rigidbody2D:
   serializedVersion: 5
@@ -26824,6 +26884,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CollectableController
   speedBoostDuration: 5
   damageBoostDuration: 5
+  items: []
 --- !u!70 &1616461923
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -26910,7 +26971,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -3782593798808203486, guid: 356c0d3ca2f443d4e80964cb2a3d24cd, type: 3}
+  m_Sprite: {fileID: 8236357831712564215, guid: 89f0fe20695acee47b35226f4bd90c0c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -26929,12 +26990,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1616461920}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.22, y: -3.01, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -3.3836899, y: -0.56061006, z: 0}
   m_LocalScale: {x: 0.7714851, y: 0.8790928, z: 2.2233}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1003940435}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1626058742
 GameObject:
@@ -29177,10 +29238,8 @@ SceneRoots:
   - {fileID: 647735682}
   - {fileID: 780136267}
   - {fileID: 334317207}
-  - {fileID: 1607695545}
-  - {fileID: 146175643}
-  - {fileID: 1616461925}
   - {fileID: 1925976447}
   - {fileID: 1626058745}
   - {fileID: 2074807090}
   - {fileID: 54284371}
+  - {fileID: 1003940435}

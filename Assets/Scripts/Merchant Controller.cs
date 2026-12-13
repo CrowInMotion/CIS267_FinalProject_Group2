@@ -10,6 +10,19 @@ public class MerchantController : MonoBehaviour
     private bool playerNear = false;
     [SerializeField]
     private GameObject shopPanel;
+    private CollectableController collect;
+    private InventoryManager invent;
+
+    [System.Serializable]
+    public class itemSettings
+    {
+        public string itemName;
+        public Sprite itemSprite;
+        public Sprite itemIcon;
+        public InventoryManager.ItemType itemType;
+    }
+    [SerializeField]
+    private itemSettings[] items;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -18,6 +31,8 @@ public class MerchantController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         player = GameObject.FindGameObjectWithTag("Player");
         playerController = player.GetComponent<PlayerController>();
+        collect = GetComponent<CollectableController>();
+        invent = player.GetComponent<InventoryManager>();
     }
 
     // Update is called once per frame
@@ -34,6 +49,7 @@ public class MerchantController : MonoBehaviour
         if(collision.CompareTag("Player"))
         {
             playerNear = true;
+            Debug.Log("Player entered radius");
         }
     }
 
@@ -42,6 +58,7 @@ public class MerchantController : MonoBehaviour
         if(collision.CompareTag("Player"))
         {
             playerNear = false;
+            Debug.Log("Player exited radius");
         }
     }
 
@@ -61,7 +78,8 @@ public class MerchantController : MonoBehaviour
         if (playerController.gold >= 10)
         {
             playerController.subtractGold(10);
-            playerController.addHealthPotion();
+            //playerController.addHealthPotion();
+            invent.addItem(items[0].itemName, items[0].itemSprite, items[0].itemType);
             Debug.Log("Potion purchased");
         }
     }
