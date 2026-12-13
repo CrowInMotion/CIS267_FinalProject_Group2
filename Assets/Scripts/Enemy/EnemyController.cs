@@ -29,6 +29,10 @@ public class EnemyController : MonoBehaviour
     //Animations and sprite variables
     private Animator animator;
     private SpriteRenderer spriteRenderer;
+    private Transform weaponHoldPoint;
+    private SpriteRenderer weaponSpriteRenderer;
+    private Vector3 startWeaponPosition;
+    private bool startWeaponFlipX;
 
     //Bools
     private bool isDead;
@@ -61,6 +65,12 @@ public class EnemyController : MonoBehaviour
         startVisionRotation = visionPivot.localEulerAngles;
         startFlipX = spriteRenderer.flipX;
 
+        //Stores the weapon hold point and its original position
+        weaponHoldPoint = transform.Find("WeaponHoldPoint");
+        weaponSpriteRenderer = weaponHoldPoint.GetComponent<SpriteRenderer>();
+        startWeaponPosition = weaponHoldPoint.localPosition;
+        startWeaponFlipX = weaponSpriteRenderer.flipX;
+
         animator = GetComponent<Animator>();
 
         isDead = false;
@@ -78,6 +88,7 @@ public class EnemyController : MonoBehaviour
         {
             return;
         }
+
         //Updates attack cooldown
         if (attackTimer > 0f)
         {
@@ -92,6 +103,11 @@ public class EnemyController : MonoBehaviour
                 attackPlayer();
                 attackTimer = attackCooldown;
             }
+        }
+
+        else
+        {
+            animator.SetBool("isAttacking", false);
         }
     }
 
@@ -118,7 +134,15 @@ public class EnemyController : MonoBehaviour
         else
         {
             rb.linearVelocity = Vector2.zero;
+            animator.SetBool("isWalking", false);
         }
+
+
+        if (rb.linearVelocityX != 0 || rb.linearVelocityY != 0)
+        {
+            animator.SetBool("isWalking", true);
+        }
+
     }
 
     private void moveTowardsPlayer()
@@ -126,6 +150,7 @@ public class EnemyController : MonoBehaviour
         if (target == null)
         {
             rb.linearVelocity = Vector2.zero;
+            animator.SetBool("isWalking", false);
             return;
         }
 
@@ -151,6 +176,7 @@ public class EnemyController : MonoBehaviour
         {
             timer = 0f;
             isSearchingForPlayer = false;
+            animator.SetBool("isWalking", false);
             rb.linearVelocity = Vector2.zero;
         }
         else
@@ -173,6 +199,7 @@ public class EnemyController : MonoBehaviour
         else
         {
             rb.linearVelocity = Vector2.zero;
+            animator.SetBool("isWalking", false);
         }
     }
 
@@ -315,6 +342,31 @@ public class EnemyController : MonoBehaviour
         if (health <= 0)
         {
             isDead = true;
+
+            //Stops enemy movement
+            rb.linearVelocity = Vector2.zero;
+
+            //Resets enemy detection
+            isPlayerDetected = false;
+            isSearchingForPlayer = false;
+            isPlayerInCloseRange = false;
+            isPlayerInVisionCone = false;
+
+            //Updates enemy animation
+            animator.SetBool("isWalking", false);
+            animator.SetBool("isAttacking", false);
+            animator.SetBool("isDead", true);
+
+            //Disables all enemy colliders, including child colliders
+            Collider2D[] colliders = GetComponentsInChildren<Collider2D>();
+
+            foreach (Collider2D enemyCollider in colliders)
+            {
+                enemyCollider.enabled = false;
+            }
+
+            //Hides the enemy's vision cone and close-range indicator
+            visionPivot.gameObject.SetActive(false);
         }
     }
 
@@ -343,13 +395,34 @@ public class EnemyController : MonoBehaviour
         //Flips the sprite depending on target direction
         if (direction.x < 0)
         {
-            spriteRenderer.flipX = false;
+            spriteRenderer.flipX = true;
         }
         else if (direction.x > 0)
         {
-            spriteRenderer.flipX = true;
+            spriteRenderer.flipX = false;
         }
+
+        //Flips the weapon position and sprite
+        flipWeapon();
     }
+
+    private void flipWeapon()
+    {
+        Vector3 weaponPosition = startWeaponPosition;
+
+        if (spriteRenderer.flipX != startFlipX)
+        {
+            weaponPosition.x = -startWeaponPosition.x;
+            weaponSpriteRenderer.flipX = !startWeaponFlipX;
+        }
+        else
+        {
+            weaponSpriteRenderer.flipX = startWeaponFlipX;
+        }
+
+        weaponHoldPoint.localPosition = weaponPosition;
+    }
+
     private void attackPlayer()
     {
         if (target == null || isDead)
@@ -367,6 +440,7 @@ public class EnemyController : MonoBehaviour
         if (playerController != null)
         {
             Debug.Log("Enemy attacks player!");
+            animator.SetBool("isAttacking", true);
             playerController.takeDamage(attackDamage);
         }
     }

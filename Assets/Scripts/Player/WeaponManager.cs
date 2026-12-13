@@ -21,24 +21,33 @@ public class WeaponManager : MonoBehaviour
 
     private WeaponSettings currentWeapon;
     private SpriteRenderer weaponSpriteRenderer;
+    Animator animator;
 
     private float attackTimer = 0f;
 
     private void Awake()
     {
         weaponSpriteRenderer = weaponHoldPoint.GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
     }
 
     void Update()
     {
-        if (attackTimer > 0f)
+        //Prevents attacking while the game is paused
+        if (Time.timeScale == 0f)
         {
-            attackTimer -= Time.deltaTime;
+            return;
         }
 
         if (attackTimer > 0f)
         {
             attackTimer -= Time.deltaTime;
+
+            //Stops the attack animation once the timer expires
+            if (attackTimer <= 0f)
+            {
+                animator.SetBool("isAttacking", false);
+            }
         }
 
         if (Input.GetMouseButtonDown(0))
@@ -105,6 +114,7 @@ public class WeaponManager : MonoBehaviour
         Debug.Log("Attacking with: " + currentWeapon.weaponName);
 
         float damage = currentWeapon.damage;
+        animator.SetBool("isAttacking", true);
 
         //Check if the player has a damage boost
         PlayerController playerController = GetComponent<PlayerController>();
