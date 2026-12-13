@@ -9,6 +9,7 @@ public class EnemyController : MonoBehaviour
     private Vector3 startRotation;
     private Vector3 startVisionRotation;
     private Vector2 lastKnownPosition;
+    private bool isReturningToStart = false;
 
     private bool startFlipX;
     public float moveSpeed;
@@ -35,6 +36,13 @@ public class EnemyController : MonoBehaviour
     private SpriteRenderer weaponSpriteRenderer;
     private Vector3 startWeaponPosition;
     private bool startWeaponFlipX;
+
+    //Gold drop settings
+    [Header("Gold Drop Settings")]
+    [SerializeField] private GameObject goldPrefab;
+    [SerializeField] private int minGoldDrop = 1;
+    [SerializeField] private int maxGoldDrop = 3;
+    [SerializeField] private float goldDropRadius = 0.5f;
 
     //Bools
     private bool isDead;
@@ -140,22 +148,25 @@ public class EnemyController : MonoBehaviour
         {
             searchForPlayer();
         }
-        else if (Vector2.Distance(rb.position, startPosition) > 0.001f)
+        else if (isReturningToStart ||
+                 Vector2.Distance(rb.position, startPosition) > 0.05f)
         {
             resetPosition();
         }
         else
         {
             rb.linearVelocity = Vector2.zero;
-            animator.SetBool("isWalking", false);
         }
 
-
-        if (rb.linearVelocityX != 0 || rb.linearVelocityY != 0)
+        //Updates the walking animation based on movement
+        if (rb.linearVelocity.sqrMagnitude > 0.001f)
         {
             animator.SetBool("isWalking", true);
         }
-
+        else
+        {
+            animator.SetBool("isWalking", false);
+        }
     }
 
     private void moveTowardsPlayer()
@@ -219,28 +230,36 @@ public class EnemyController : MonoBehaviour
     //Enemy returns to start position after losing sight of the player
     private void resetPosition()
     {
-        Debug.Log("Enemy is resetting their position");
-
-        Vector2 direction = startPosition - rb.position;
-
-        if (direction.magnitude <= 0.05f)
+        //Checks if the enemy has reached its starting position
+        if (Vector2.Distance(rb.position, startPosition) <= 0.05f)
         {
             rb.linearVelocity = Vector2.zero;
-            rb.position = startPosition;
 
+            //Restores original direction
             transform.eulerAngles = startRotation;
             visionPivot.localEulerAngles = startVisionRotation;
             spriteRenderer.flipX = startFlipX;
+
+            //Restores original weapon position and direction
+            weaponHoldPoint.localPosition = startWeaponPosition;
+            weaponSpriteRenderer.flipX = startWeaponFlipX;
+
+            isReturningToStart = false;
+            return;
         }
 
-        else
+        //Only displays the message when the enemy begins returning
+        if (!isReturningToStart)
         {
-            //Enemy faces their start position
-            faceTarget(startPosition);
-
-            //Enemy moves back to their start position
-            rb.linearVelocity = Vector2.ClampMagnitude(direction / Time.fixedDeltaTime, moveSpeed);
+            isReturningToStart = true;
+            Debug.Log(gameObject.name + " is returning to its starting position");
         }
+
+        faceTarget(startPosition);
+
+        Vector2 direction = startPosition - rb.position;
+
+        rb.linearVelocity = Vector2.ClampMagnitude(direction / Time.fixedDeltaTime, moveSpeed);
     }
 
     public bool hasLineOfSight(Vector2 playerPosition)
@@ -261,6 +280,7 @@ public class EnemyController : MonoBehaviour
     {
         isPlayerDetected = true;
         isSearchingForPlayer = false;
+        isReturningToStart = false;
         timer = 0f;
 
         if (target != null)
@@ -380,6 +400,7 @@ public class EnemyController : MonoBehaviour
 
             //Hides the enemy's vision cone and close-range indicator
             visionPivot.gameObject.SetActive(false);
+            dropGold();
         }
     }
 
@@ -457,5 +478,22 @@ public class EnemyController : MonoBehaviour
             attackAnimationTimer = attackAnimationDuration;
             playerController.takeDamage(attackDamage);
         }
+    }
+
+    private void dropGold()
+    {
+        int goldAmount = Random.Range(minGoldDrop, maxGoldDrop + 1);
+
+        for (int i = 0; i < goldAmount; i++)
+        {
+            //Randomizes the position of each gold pickup
+            Vector2 offset = Random.insideUnitCircle * goldDropRadius;
+
+            Vector2 spawnPosition = (Vector2)transform.position + offset;
+
+            Instantiate(goldPrefab, spawnPosition, Quaternion.identity);
+        }
+
+        Debug.Log("Enemy dropped " + goldAmount + " gold!");
     }
 }

@@ -5,22 +5,26 @@ public class GUIButtonHandler : MonoBehaviour
 {
     [Header("Menus")]
     public GameObject menu;
+    public GameObject shopUI;
 
     [Header("GUI Buttons")]
     public GameObject playAgain;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         hideMenu();
     }
 
-    // Update is called once per frame
     void Update()
     {
-        if (Time.timeScale == 0f)
+        //Prevents the menu from appearing while shopping
+        if (Time.timeScale == 0f && !shopUI.activeSelf)
         {
             showMenu();
+        }
+        else
+        {
+            hideMenu();
         }
     }
 
@@ -37,7 +41,7 @@ public class GUIButtonHandler : MonoBehaviour
     public void loadGame()
     {
         hideMenu();
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }

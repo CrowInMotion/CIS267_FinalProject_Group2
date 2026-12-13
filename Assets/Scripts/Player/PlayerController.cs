@@ -4,9 +4,6 @@ using TMPro;
 
 public class PlayerController : MonoBehaviour
 {
-    [SerializeField]
-    private TMP_Text goldText;
-
     [Header("Movement Settings")]
     public float moveSpeed;
     private float originalMoveSpeed;
@@ -24,6 +21,10 @@ public class PlayerController : MonoBehaviour
     private bool isDead;
     private bool isVisible;
 
+    [Header("Armor Settings")]
+    public int maxArmor = 1;
+    public int currentArmor = 0;
+
     //Variables related to animations
     private Animator animator;
 
@@ -36,8 +37,12 @@ public class PlayerController : MonoBehaviour
     public float flashDuration = 0.1f;
 
     //variables related to items
+    [SerializeField]
+    private TMP_Text goldText;
     private CollectableController collController;
+
     public int gold = 0;
+
     //placeholder for inventory testing. can be made more intricate in the future if needed
     public int healthPotions = 0;
 
@@ -53,24 +58,22 @@ public class PlayerController : MonoBehaviour
         isDead = false;
         isVisible = false;
         originalMoveSpeed = moveSpeed;
+        updateGoldUI();
     }
 
-    //Get player movement here
-    //We will use update to get user input
     void Update()
     {
-        if(!isDead)
+        if (Time.timeScale == 0f || isDead)
         {
-            movePlayer();
+            return;
+        }
 
-            //damage test
-            if (Input.GetKeyDown(KeyCode.H))
-            {
-                takeDamage(1);
+        movePlayer();
 
-                Debug.Log("Current Health: " + currentHealth);
-            }
-            drinkPotion();
+        if (Input.GetKeyDown(KeyCode.H))
+        {
+            takeDamage(1);
+            Debug.Log("Current Health: " + currentHealth);
         }
     }
 
@@ -154,11 +157,23 @@ public class PlayerController : MonoBehaviour
     //Combat related functions
     public void takeDamage(int amount)
     {
-        if (!canTakeDamage || isDead)
+        if (!canTakeDamage || isDead || amount <= 0)
         {
             return;
         }
 
+        //Armor absorbs damage before health
+        if (currentArmor > 0)
+        {
+            int absorbedDamage = Mathf.Min(currentArmor, amount);
+
+            currentArmor -= absorbedDamage;
+            amount -= absorbedDamage;
+
+            Debug.Log("Armor absorbed: " + absorbedDamage);
+        }
+
+        //Remaining damage is applied to health
         currentHealth -= amount;
 
         if (currentHealth < 0)
@@ -166,14 +181,13 @@ public class PlayerController : MonoBehaviour
             currentHealth = 0;
         }
 
-        Debug.Log("Player took damage: " + amount);
-        Debug.Log("Current Health: " + currentHealth);
+        Debug.Log("Health remaining: " + currentHealth);
+        Debug.Log("Armor remaining: " + currentArmor);
 
         checkDeath();
 
         if (!isDead)
         {
-            //Only flashes if player survived the attack
             StartCoroutine(damageFlash());
             StartCoroutine(damageCooldown());
         }
@@ -189,6 +203,25 @@ public class PlayerController : MonoBehaviour
         }
 
         Debug.Log("Current Health: " + currentHealth);
+    }
+
+    public bool addArmor(int amount)
+    {
+        if (isDead || currentArmor >= maxArmor || amount <= 0)
+        {
+            return false;
+        }
+
+        currentArmor += amount;
+
+        if (currentArmor > maxArmor)
+        {
+            currentArmor = maxArmor;
+        }
+
+        Debug.Log("Armor increased: " + currentArmor);
+
+        return true;
     }
 
     private void checkDeath()
@@ -234,10 +267,12 @@ public class PlayerController : MonoBehaviour
         updateGoldUI();
         Debug.Log("Gold collected! Current gold: " + gold);
     }
+
     private void updateGoldUI()
     {
-        goldText.text = "Coin x " + gold;
+        goldText.text = "x " + gold;
     }
+
     public void subtractGold(int g)
     {
         gold -= g;

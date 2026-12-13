@@ -22,14 +22,19 @@ public class WeaponManager : MonoBehaviour
 
     private WeaponSettings currentWeapon;
     private SpriteRenderer weaponSpriteRenderer;
-    Animator animator;
+    private Animator weaponAnimator;
 
+    //Variables related to attacking
     private float attackTimer = 0f;
+
+    [SerializeField]
+    private float attackAnimationDuration = 0.1f;
+    private float attackAnimationTimer = 0f;
 
     private void Awake()
     {
         weaponSpriteRenderer = weaponHoldPoint.GetComponent<SpriteRenderer>();
-        animator = GetComponent<Animator>();
+        weaponAnimator = weaponHoldPoint.GetComponent<Animator>();
     }
 
     void Update()
@@ -40,17 +45,19 @@ public class WeaponManager : MonoBehaviour
             return;
         }
 
+        //Handles the weapon attack cooldown
         if (attackTimer > 0f)
         {
             attackTimer -= Time.deltaTime;
-
-            //Stops the attack animation once the timer expires
-            if (attackTimer <= 0f)
-            {
-                animator.SetBool("isAttacking", false);
-            }
         }
 
+        //Handles the attack animation duration
+        if (attackAnimationTimer > 0f)
+        {
+            attackAnimationTimer -= Time.deltaTime;
+        }
+
+        //Checks for attack input
         if (Input.GetMouseButtonDown(0))
         {
             attack();
@@ -105,8 +112,8 @@ public class WeaponManager : MonoBehaviour
             return;
         }
 
-        //Prevents attacking during cooldown
-        if (attackTimer > 0f)
+        //Prevents attacking during cooldown or an existing attack
+        if (attackTimer > 0f || attackAnimationTimer > 0f)
         {
             return;
         }
@@ -115,7 +122,10 @@ public class WeaponManager : MonoBehaviour
         Debug.Log("Attacking with: " + currentWeapon.weaponName);
 
         float damage = currentWeapon.damage;
-        animator.SetBool("isAttacking", true);
+
+        //Starts the attack animation
+        weaponAnimator.SetTrigger("attack");
+        attackAnimationTimer = attackAnimationDuration;
 
         //Check if the player has a damage boost
         PlayerController playerController = GetComponent<PlayerController>();
@@ -136,6 +146,11 @@ public class WeaponManager : MonoBehaviour
 
         foreach (Collider2D enemy in hitEnemies)
         {
+            if (enemy.isTrigger)
+            {
+                continue;
+            }
+
             EnemyController enemyController = enemy.GetComponentInParent<EnemyController>();
 
             if (enemyController != null && !damagedEnemies.Contains(enemyController))

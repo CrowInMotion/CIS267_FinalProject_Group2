@@ -3,12 +3,13 @@ using UnityEngine.UI;
 
 public class InventoryManager : MonoBehaviour
 {
-    //Item categories that can be equipped in the hotbar
+    //Item categories
     public enum ItemType
     {
         Weapon,
         Utility,
-        Consumable
+        Consumable,
+        Upgrade
     }
 
     [System.Serializable]
@@ -204,5 +205,17 @@ public class InventoryManager : MonoBehaviour
         {
             equipSelectedItem();
         }
+    }
+
+    //Returns the currently selected hotbar slot
+    public int getSelectedSlot()
+    {
+        return selectedSlot;
+    }
+
+    //Returns the item in the currently selected hotbar slot
+    public InventorySlot getSelectedItem()
+    {
+        return hotbar[selectedSlot];
     }
 }
