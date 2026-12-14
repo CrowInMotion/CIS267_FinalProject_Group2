@@ -40,6 +40,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private TMP_Text goldText;
     private CollectableController collController;
+    private bool invisActive = false;
 
     public int gold = 0;
 
@@ -129,7 +130,10 @@ public class PlayerController : MonoBehaviour
         if (collision.gameObject.CompareTag("Light"))
         {
             Debug.Log("Player entered light");
-            isVisible = true;
+            if(!invisActive)
+            {
+                isVisible = true;
+            }
         }
 
         
@@ -346,4 +350,32 @@ public class PlayerController : MonoBehaviour
 
         spriteRenderer.enabled = true;
     }
+
+    public void useInvisibilityPotion()
+    {
+        isVisible = false;
+        invisActive = true;
+
+        //makes sprite transparent
+        Color c = spriteRenderer.color;
+        c.a = 0.4f;
+        spriteRenderer.color = c;
+
+        StartCoroutine(invisibilityDuration());
+    }
+
+    private IEnumerator invisibilityDuration()
+    {
+        yield return new WaitForSeconds(5f);
+
+        isVisible = true;
+        invisActive = false;
+
+        //back to normal
+        Color c = spriteRenderer.color;
+        c.a = 1f;
+        spriteRenderer.color = c;
+
+    }
+
 }

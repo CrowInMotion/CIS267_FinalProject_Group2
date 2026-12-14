@@ -29083,7 +29083,7 @@ MonoBehaviour:
     itemIcon: {fileID: -6588432454616514178, guid: 89f0fe20695acee47b35226f4bd90c0c, type: 3}
     itemType: 0
     buyPrice: 5
-  - itemName: Potion of Invisibiltiy
+  - itemName: Potion of Invisibility
     itemSprite: {fileID: 4887490941010962265, guid: 89f0fe20695acee47b35226f4bd90c0c, type: 3}
     itemIcon: {fileID: 3455680998455868673, guid: 89f0fe20695acee47b35226f4bd90c0c, type: 3}
     itemType: 2
@@ -41539,7 +41539,7 @@ MonoBehaviour:
   speedBoostDuration: 5
   damageBoostDuration: 5
   items:
-  - itemName: Potion
+  - itemName: Health Potion
     itemSprite: {fileID: -3782593798808203486, guid: 356c0d3ca2f443d4e80964cb2a3d24cd, type: 3}
     itemIcon: {fileID: 8236357831712564215, guid: 89f0fe20695acee47b35226f4bd90c0c, type: 3}
 --- !u!4 &1003940435
@@ -50768,7 +50768,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CollectableController
   speedBoostDuration: 5
   damageBoostDuration: 5
-  items: []
+  items:
+  - itemName: Health Potion
+    itemSprite: {fileID: -3782593798808203486, guid: 356c0d3ca2f443d4e80964cb2a3d24cd, type: 3}
+    itemIcon: {fileID: 8236357831712564215, guid: 89f0fe20695acee47b35226f4bd90c0c, type: 3}
 --- !u!70 &1616461923
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

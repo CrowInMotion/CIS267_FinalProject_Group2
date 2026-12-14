@@ -6,6 +6,7 @@ public class CollectableController : MonoBehaviour
 
     private GameObject player;
     private PlayerController playerController;
+    private InventoryManager invent;
     private Rigidbody2D rb;
     public float speedBoostDuration = 5f;
     public float damageBoostDuration = 5f;
@@ -25,6 +26,7 @@ public class CollectableController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         player = GameObject.FindGameObjectWithTag("Player");
         playerController = player.GetComponent<PlayerController>();
+        invent = player.GetComponent<InventoryManager>();
     }
 
     //Update is called once per frame
@@ -55,7 +57,7 @@ public class CollectableController : MonoBehaviour
 
         else if (gameObject.CompareTag("Potion"))
         {
-            playerController.addHealthPotion();
+            invent.addItem(items[0].itemName, items[0].itemSprite, InventoryManager.ItemType.Consumable);
             Destroy(gameObject);
         }
 

@@ -3,6 +3,8 @@ using UnityEngine.UI;
 
 public class InventoryManager : MonoBehaviour
 {
+    private PlayerController player;
+    
     //Item categories
     public enum ItemType
     {
@@ -46,11 +48,14 @@ public class InventoryManager : MonoBehaviour
 
         //Adds and equips the player's starting weapon
         addItem("Dagger", weaponManagerScript.getWeaponIcon("Dagger"), ItemType.Weapon);
+
+        player = GetComponent<PlayerController>();
     }
 
     void Update()
     {
         checkSlotSelection();
+        useItems();
     }
 
     private void checkSlotSelection()
@@ -217,5 +222,41 @@ public class InventoryManager : MonoBehaviour
     public InventorySlot getSelectedItem()
     {
         return hotbar[selectedSlot];
+    }
+
+    public void useItems()
+    {
+        InventorySlot item = getSelectedItem();
+
+        if (item.itemType == ItemType.Consumable)
+        {
+
+            if (item.itemName == "Health Potion")
+            {
+                if(Input.GetKeyDown(KeyCode.E))
+                {
+                    player.heal(2);
+                    removeItem(selectedSlot);
+                }
+            }
+
+            if (item.itemName == "Speed Potion")
+            {
+                if (Input.GetKeyDown(KeyCode.E))
+                {
+                    player.speedBoost(3);
+                    removeItem(selectedSlot);
+                }
+            }
+
+            if (item.itemName == "Potion of Invisibility")
+            {
+                if (Input.GetKeyDown(KeyCode.E))
+                {
+                    player.useInvisibilityPotion();
+                    removeItem(selectedSlot);
+                }
+            }
+        }
     }
 }
