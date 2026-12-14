@@ -1,6 +1,7 @@
 using System.Collections;
-using UnityEngine;
+using System.Collections.Generic;
 using TMPro;
+using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
@@ -22,11 +23,13 @@ public class PlayerController : MonoBehaviour
     private Vector2 moveVelocity;
 
     [Header("GUI Settings")]
-    [SerializeField] private GUIButtonHandler guiButtonHandler;
+    [SerializeField] 
+    private GUIButtonHandler guiButtonHandler;
 
     //Variables related to player status
     private bool isDead;
     private bool isVisible;
+    private HashSet<Collider2D> activeLights = new HashSet<Collider2D>();
 
     [Header("Armor Settings")]
     public int maxArmor = 1;
@@ -131,7 +134,7 @@ public class PlayerController : MonoBehaviour
 
     public bool isPlayerVisible()
     {
-        return isVisible;
+        return isVisible && !invisActive;
     }
 
     public bool isPlayerInvisible()
@@ -143,22 +146,25 @@ public class PlayerController : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Light"))
         {
-            Debug.Log("Player entered light");
-            if(!invisActive)
-            {
-                isVisible = true;
-            }
-        }
+            activeLights.Add(collision);
 
-        
+            isVisible = activeLights.Count > 0;
+
+            Debug.Log("Player entered light");
+            Debug.Log("Active lights: " + activeLights.Count);
+        }
     }
 
     private void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("Light"))
         {
+            activeLights.Remove(collision);
+
+            isVisible = activeLights.Count > 0;
+
             Debug.Log("Player exited light");
-            isVisible = false;
+            Debug.Log("Active lights: " + activeLights.Count);
         }
     }
 
@@ -353,10 +359,9 @@ public class PlayerController : MonoBehaviour
 
     public void useInvisibilityPotion()
     {
-        isVisible = false;
         invisActive = true;
 
-        //makes sprite transparent
+        //Makes sprite transparent
         Color c = spriteRenderer.color;
         c.a = 0.4f;
         spriteRenderer.color = c;
@@ -368,14 +373,12 @@ public class PlayerController : MonoBehaviour
     {
         yield return new WaitForSeconds(5f);
 
-        isVisible = true;
         invisActive = false;
 
-        //back to normal
+        //Returns sprite to normal
         Color c = spriteRenderer.color;
         c.a = 1f;
         spriteRenderer.color = c;
-
     }
 
 }
