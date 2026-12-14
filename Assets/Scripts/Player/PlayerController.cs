@@ -30,6 +30,15 @@ public class PlayerController : MonoBehaviour
 
     //variables related to combat
     [Header("Combat Settings")]
+
+    [Header("Health UI")]
+    [SerializeField] private TMP_Text healthText;
+    [SerializeField] private TMP_Text armorText;
+
+    [Header("Sound Effects")]
+    [SerializeField] private AudioClip hurtSound;
+    [SerializeField] private AudioClip deathSound;
+
     public int maxHealth;
     public int currentHealth;
     private bool canTakeDamage = true;
@@ -60,6 +69,7 @@ public class PlayerController : MonoBehaviour
         isVisible = false;
         originalMoveSpeed = moveSpeed;
         updateGoldUI();
+        updateHealthUI();
     }
 
     void Update()
@@ -194,18 +204,25 @@ public class PlayerController : MonoBehaviour
         {
             StartCoroutine(damageFlash());
             StartCoroutine(damageCooldown());
+            GameSoundEffects.playSound(hurtSound, transform.position);
         }
     }
 
-    public void heal(int h)
+    public void heal(int amount)
     {
-        currentHealth += h;
+        if (isDead || amount <= 0)
+        {
+            return;
+        }
+
+        currentHealth += amount;
 
         if (currentHealth > maxHealth)
         {
             currentHealth = maxHealth;
         }
 
+        updateHealthUI();
         Debug.Log("Current Health: " + currentHealth);
     }
 
@@ -223,11 +240,11 @@ public class PlayerController : MonoBehaviour
             currentArmor = maxArmor;
         }
 
+        updateHealthUI();
         Debug.Log("Armor increased: " + currentArmor);
 
         return true;
     }
-
     private void checkDeath()
     {
         if(currentHealth <= 0)
@@ -236,6 +253,7 @@ public class PlayerController : MonoBehaviour
             Debug.Log("YOU DIED");
 
             isDead = true;
+            GameSoundEffects.playSound(deathSound, transform.position);
 
             //Ensures the player sprite is visible upon death
             spriteRenderer.enabled = true;
@@ -276,7 +294,18 @@ public class PlayerController : MonoBehaviour
     {
         goldText.text = "x " + gold;
     }
+    private void updateHealthUI()
+    {
+        if (healthText != null)
+        {
+            healthText.text = "Health: " + currentHealth + " / " + maxHealth;
+        }
 
+        if (armorText != null)
+        {
+            armorText.text = "Armor: " + currentArmor + " / " + maxArmor;
+        }
+    }
     public void subtractGold(int g)
     {
         gold -= g;

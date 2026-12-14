@@ -72,5 +72,13 @@ public class CollectableController : MonoBehaviour
             playerController.damageBoost(damageBoostDuration);
             Destroy(gameObject);
         }
+        else if (gameObject.CompareTag("Armor"))
+        {
+            //Keep the pickup if the player's armor is already full
+            if (playerController.addArmor(1))
+            {
+                Destroy(gameObject);
+            }
+        }
     }
 }
