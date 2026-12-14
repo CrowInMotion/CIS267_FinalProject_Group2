@@ -13,12 +13,19 @@ public class MerchantController : MonoBehaviour
 
     private InventoryManager invent;
 
+    [Header("Interaction UI")]
+    [SerializeField] 
+    private GameObject interactionPrompt;
+
     [Header("Shop Item UI")]
-    [SerializeField] private Transform shopItemContainer;
-    [SerializeField] private GameObject shopItemPrefab;
+    [SerializeField] 
+    private Transform shopItemContainer;
+    [SerializeField] 
+    private GameObject shopItemPrefab;
 
     [Header("Shopkeep Dialogue")]
-    [SerializeField] private TMP_Text shopkeepDialogue;
+    [SerializeField] 
+    private TMP_Text shopkeepDialogue;
 
     [Header("Selling UI")]
     [SerializeField]
@@ -30,6 +37,7 @@ public class MerchantController : MonoBehaviour
     [SerializeField]
     [Range(0f, 1f)]
     private float sellPriceMultiplier = 0.5f;
+
 
     [System.Serializable]
     public class itemSettings
@@ -46,6 +54,7 @@ public class MerchantController : MonoBehaviour
 
     void Start()
     {
+        interactionPrompt.SetActive(false);
         shopUI.SetActive(false);
 
         player = GameObject.FindGameObjectWithTag("Player");
@@ -88,6 +97,9 @@ public class MerchantController : MonoBehaviour
         {
             updateSellPrice();
         }
+
+        //Updates the interaction prompt
+        updateInteractionPrompt();
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -106,6 +118,11 @@ public class MerchantController : MonoBehaviour
             playerNear = false;
             Debug.Log("Player exited radius");
         }
+    }
+
+    private void updateInteractionPrompt()
+    {
+        interactionPrompt.SetActive(playerNear && !shopUI.activeSelf);
     }
 
     private void openShop()
@@ -172,15 +189,8 @@ public class MerchantController : MonoBehaviour
             return;
         }
 
-        Sprite icon = item.itemSprite;
-
-        if (icon == null)
-        {
-            icon = item.itemSprite;
-        }
-
         //Adds regular items to the inventory
-        if (invent.addItem(item.itemName, icon, item.itemType))
+        if (invent.addItem(item.itemName, item.itemSprite, item.itemType))
         {
             updateDialogue("A fine choice!");
             playerController.subtractGold(item.buyPrice);

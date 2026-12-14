@@ -496,6 +496,7 @@ public class EnemyController : MonoBehaviour
         if (direction.x < 0)
         {
             spriteRenderer.flipX = true;
+ 
         }
         else if (direction.x > 0)
         {
