@@ -1135,7 +1135,7 @@ MonoBehaviour:
   damageBoostDuration: 5
   isSpeedBoosted: 0
   isDamageBoosted: 0
-  guiButtonHandler: {fileID: 0}
+  guiButtonHandler: {fileID: 1925976446}
   maxArmor: 3
   currentArmor: 0
   hurtSound: {fileID: 8300000, guid: 6f355bbbb861df64a9635f4b9b3cfc35, type: 3}
