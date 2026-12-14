@@ -11,11 +11,18 @@ public class PlayerController : MonoBehaviour
     [Header("Boost Settings")]
     public float speedBoostMultiplier = 2f;
     public float damageBoostMultiplier = 2f;
+    public float speedBoostDuration = 3f;
+    public float damageBoostDuration = 5f;
     public bool isSpeedBoosted = false;
     public bool isDamageBoosted = false;
+
+
     private Rigidbody2D rb;
     private Vector2 moveInput;
     private Vector2 moveVelocity;
+
+    [Header("GUI Settings")]
+    [SerializeField] private GUIButtonHandler guiButtonHandler;
 
     //Variables related to player status
     private bool isDead;
@@ -28,16 +35,14 @@ public class PlayerController : MonoBehaviour
     //Variables related to animations
     private Animator animator;
 
-    //variables related to combat
-    [Header("Combat Settings")]
-
-    [Header("Health UI")]
-    [SerializeField] private TMP_Text healthText;
-    [SerializeField] private TMP_Text armorText;
-
     [Header("Sound Effects")]
-    [SerializeField] private AudioClip hurtSound;
-    [SerializeField] private AudioClip deathSound;
+    [SerializeField] 
+    private AudioClip hurtSound;
+    [SerializeField] 
+    private AudioClip deathSound;
+    [SerializeField] 
+    private AudioClip coinPickupSound;
+
 
     public int maxHealth;
     public int currentHealth;
@@ -48,13 +53,9 @@ public class PlayerController : MonoBehaviour
     //variables related to items
     [SerializeField]
     private TMP_Text goldText;
-    private CollectableController collController;
     private bool invisActive = false;
 
     public int gold = 0;
-
-    //placeholder for inventory testing. can be made more intricate in the future if needed
-    public int healthPotions = 0;
 
     //Attached to player
     //Handles physics to move player up, down, left, and right
@@ -62,14 +63,12 @@ public class PlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         currentHealth = maxHealth;
-        collController = GetComponent<CollectableController>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         isDead = false;
         isVisible = false;
         originalMoveSpeed = moveSpeed;
         updateGoldUI();
-        updateHealthUI();
     }
 
     void Update()
@@ -135,6 +134,11 @@ public class PlayerController : MonoBehaviour
         return isVisible;
     }
 
+    public bool isPlayerInvisible()
+    {
+        return invisActive;
+    }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("Light"))
@@ -158,15 +162,6 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-
-    }
-
-    private void OnCollisionExit2D(Collision2D collision)
-    {
-
-    }
 
     //Combat related functions
     public void takeDamage(int amount)
@@ -222,7 +217,6 @@ public class PlayerController : MonoBehaviour
             currentHealth = maxHealth;
         }
 
-        updateHealthUI();
         Debug.Log("Current Health: " + currentHealth);
     }
 
@@ -240,7 +234,6 @@ public class PlayerController : MonoBehaviour
             currentArmor = maxArmor;
         }
 
-        updateHealthUI();
         Debug.Log("Armor increased: " + currentArmor);
 
         return true;
@@ -270,8 +263,8 @@ public class PlayerController : MonoBehaviour
             animator.SetBool("isWalking", false);
             animator.SetBool("isDead", true);
 
-            //Time is stopped which prompts GUIButtonHandler to show the menu
-            Time.timeScale = 0f;
+            //Displays the Game Over menu
+            guiButtonHandler.showGameOverMenu();
         }
     }
 
@@ -286,7 +279,12 @@ public class PlayerController : MonoBehaviour
     public void addGold(int g)
     {
         gold += g;
+
         updateGoldUI();
+
+        //Plays the coin pickup sound
+        GameSoundEffects.playSound(coinPickupSound, transform.position);
+
         Debug.Log("Gold collected! Current gold: " + gold);
     }
 
@@ -294,45 +292,18 @@ public class PlayerController : MonoBehaviour
     {
         goldText.text = "x " + gold;
     }
-    private void updateHealthUI()
-    {
-        if (healthText != null)
-        {
-            healthText.text = "Health: " + currentHealth + " / " + maxHealth;
-        }
 
-        if (armorText != null)
-        {
-            armorText.text = "Armor: " + currentArmor + " / " + maxArmor;
-        }
-    }
     public void subtractGold(int g)
     {
         gold -= g;
         updateGoldUI();
     }
 
-    public void addHealthPotion()
-    {
-        healthPotions++;
-    }
-
-    private void drinkPotion()
-    {
-        if (Input.GetKeyDown(KeyCode.Q))
-        {
-            if(healthPotions > 0)
-            {
-                healthPotions--;
-                heal(2);
-            }
-        }
-    }
-    public void speedBoost(float duration)
+    public void speedBoost()
     {
         if (!isSpeedBoosted)
         {
-            StartCoroutine(speedBoostTimer(duration));
+            StartCoroutine(speedBoostTimer(speedBoostDuration));
         }
     }
 
@@ -351,11 +322,11 @@ public class PlayerController : MonoBehaviour
 
         Debug.Log("Speed Boost Ended!");
     }
-    public void damageBoost(float duration)
+    public void damageBoost()
     {
         if (!isDamageBoosted)
         {
-            StartCoroutine(damageBoostTimer(duration));
+            StartCoroutine(damageBoostTimer(damageBoostDuration));
         }
     }
 

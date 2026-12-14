@@ -52,13 +52,20 @@ public class VisionConeChecker : MonoBehaviour
             {
                 bool detected;
 
-                //Checks if a wall is obstructing vision
-                if (!enemyControllerScript.hasLineOfSight(
-                    collision.transform.position))
+                //Prevents detection while the player is invisible
+                if (playerControllerScript.isPlayerInvisible())
                 {
                     detected = false;
                 }
-                else if (playerControllerScript.isPlayerVisible() || enemyControllerScript.getIsPlayerDetected() || enemyControllerScript.getIsSearchingForPlayer())
+
+                //Checks if a wall is obstructing vision
+                else if (!enemyControllerScript.hasLineOfSight(collision.transform.position))
+                {
+                    detected = false;
+                }
+
+                //Checks player visibility and enemy awareness
+                else if (playerControllerScript.isPlayerVisible() ||enemyControllerScript.getIsPlayerDetected() || enemyControllerScript.getIsSearchingForPlayer())
                 {
                     detected = true;
                 }

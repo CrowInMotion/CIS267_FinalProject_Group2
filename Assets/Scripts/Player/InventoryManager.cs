@@ -22,6 +22,11 @@ public class InventoryManager : MonoBehaviour
         public ItemType itemType;
     }
 
+    [Header("Sound Effects")]
+    [SerializeField]
+    private AudioClip potionPickupSound;
+    [SerializeField] private AudioClip drinkPotionSound;
+
     //Variables for the hotbar
     [SerializeField] 
     private InventorySlot[] hotbar = new InventorySlot[5];
@@ -226,37 +231,54 @@ public class InventoryManager : MonoBehaviour
 
     public void useItems()
     {
+        //Prevents items from being used while the game is paused
+        if (Time.timeScale == 0f)
+        {
+            return;
+        }
+
         InventorySlot item = getSelectedItem();
 
-        if (item.itemType == ItemType.Consumable)
+        //Checks if the selected inventory slot is empty
+        if (item == null || string.IsNullOrEmpty(item.itemName))
         {
+            return;
+        }
 
+        //Checks if the selected item is consumable and the mouse is clicked
+        if (item.itemType == ItemType.Consumable && Input.GetMouseButtonDown(0))
+        {
             if (item.itemName == "Health Potion")
             {
-                if(Input.GetKeyDown(KeyCode.E))
-                {
-                    player.heal(2);
-                    removeItem(selectedSlot);
-                }
+                player.heal(2);
+            }
+            else if (item.itemName == "Speed Potion")
+            {
+                player.speedBoost();
+            }
+            else if (item.itemName == "Potion of Invisibility")
+            {
+                player.useInvisibilityPotion();
+            }
+            else
+            {
+                //Prevents unrecognized consumables from being removed
+                return;
             }
 
-            if (item.itemName == "Speed Potion")
-            {
-                if (Input.GetKeyDown(KeyCode.E))
-                {
-                    player.speedBoost(3);
-                    removeItem(selectedSlot);
-                }
-            }
+            //Plays the potion drinking sound
+            GameSoundEffects.playSound(drinkPotionSound, transform.position);
 
-            if (item.itemName == "Potion of Invisibility")
-            {
-                if (Input.GetKeyDown(KeyCode.E))
-                {
-                    player.useInvisibilityPotion();
-                    removeItem(selectedSlot);
-                }
-            }
+            //Removes the consumed potion
+            removeItem(selectedSlot);
+        }
+    }
+
+    public void playPotionPickupSound()
+    {
+        if (potionPickupSound != null)
+        {
+            GameSoundEffects.playSound(potionPickupSound, transform.position);
         }
     }
 }

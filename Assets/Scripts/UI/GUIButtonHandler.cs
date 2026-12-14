@@ -4,44 +4,113 @@ using UnityEngine.SceneManagement;
 public class GUIButtonHandler : MonoBehaviour
 {
     [Header("Menus")]
-    public GameObject menu;
-    public GameObject shopUI;
+    [SerializeField] private GameObject mainMenu;
+    [SerializeField] private GameObject pauseMenu;
+    [SerializeField] private GameObject gameOverMenu;
+    [SerializeField] private GameObject hud;
+    [SerializeField] private GameObject shopUI;
 
-    [Header("GUI Buttons")]
-    public GameObject playAgain;
+    private bool gameStarted = false;
+    private bool gamePaused = false;
 
     void Start()
     {
-        hideMenu();
+        showMainMenu();
     }
 
     void Update()
     {
-        //Prevents the menu from appearing while shopping
-        if (Time.timeScale == 0f && !shopUI.activeSelf)
+        //Prevents pausing before the game starts or while shopping
+        if (!gameStarted || shopUI.activeInHierarchy)
         {
-            showMenu();
+            return;
         }
-        else
+
+        if (Input.GetKeyDown(KeyCode.Escape))
         {
-            hideMenu();
+            if (gamePaused)
+            {
+                unpauseGame();
+            }
+            else if (Time.timeScale != 0f)
+            {
+                showPauseMenu();
+            }
         }
     }
 
-    public void showMenu()
+    public void showMainMenu()
     {
-        menu.SetActive(true);
+        hideAllMenus();
+
+        gameStarted = false;
+        gamePaused = false;
+
+        mainMenu.SetActive(true);
+        hud.SetActive(false);
+
+        Time.timeScale = 0f;
     }
 
-    public void hideMenu()
+    public void startGame()
     {
-        menu.SetActive(false);
+        gameStarted = true;
+
+        unpauseGame();
     }
 
-    public void loadGame()
+    public void showPauseMenu()
     {
-        hideMenu();
+        hideAllMenus();
+
+        gamePaused = true;
+
+        pauseMenu.SetActive(true);
+        hud.SetActive(false);
+
+        Time.timeScale = 0f;
+    }
+
+    public void unpauseGame()
+    {
+        hideAllMenus();
+
+        gamePaused = false;
+
+        hud.SetActive(true);
+
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    private void hideAllMenus()
+    {
+        mainMenu.SetActive(false);
+        pauseMenu.SetActive(false);
+        gameOverMenu.SetActive(false);
+    }
+
+    public void restartGame()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void exitGame()
+    {
+        Application.Quit();
+        Debug.Log("Game Closed");
+    }
+
+    public void showGameOverMenu()
+    {
+        hideAllMenus();
+
+        gameStarted = false;
+        gamePaused = false;
+
+        gameOverMenu.SetActive(true);
+        hud.SetActive(false);
+        shopUI.SetActive(false);
+
+        Time.timeScale = 0f;
     }
 }

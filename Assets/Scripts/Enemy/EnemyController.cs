@@ -14,6 +14,12 @@ public class EnemyController : MonoBehaviour
     private bool startFlipX;
     public float moveSpeed;
 
+    [Header("Sound Effects")]
+    [SerializeField] 
+    private AudioClip hurtSound;
+    [SerializeField] 
+    private AudioClip deathSound;
+
     //Collision variables
     private Rigidbody2D rb;
     [SerializeField]
@@ -28,6 +34,10 @@ public class EnemyController : MonoBehaviour
     private float attackTimer = 0f;
     private float attackAnimationTimer = 0f;
     private float attackAnimationDuration = 0.4f;
+
+    //Variables related to stunning
+    private bool isStunned = false;
+    private float stunTimer = 0f;
 
     //Animations and sprite variables
     private Animator animator;
@@ -99,6 +109,20 @@ public class EnemyController : MonoBehaviour
             return;
         }
 
+        //Handles the enemy's stun duration
+        if (isStunned)
+        {
+            stunTimer -= Time.deltaTime;
+            
+            if (stunTimer <= 0f)
+            {
+                stunTimer = 0f;
+                isStunned = false;
+            }
+            
+            return;
+        }
+
         //Updates attack cooldown
         if (attackTimer > 0f)
         {
@@ -134,7 +158,7 @@ public class EnemyController : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (isDead)
+        if (isDead || isStunned)
         {
             rb.linearVelocity = Vector2.zero;
             return;
@@ -302,6 +326,26 @@ public class EnemyController : MonoBehaviour
         }
     }
 
+    public void investigatePosition(Vector2 position)
+    {
+        if (isDead || isPlayerDetected)
+        {
+            return;
+        }
+
+        //Stores the position the enemy will investigate
+        lastKnownPosition = position;
+
+        //Updates the enemy's current state
+        isSearchingForPlayer = true;
+        isReturningToStart = false;
+
+        //Resets the search timer
+        timer = 0f;
+
+        Debug.Log(gameObject.name + " is investigating an attack!");
+    }
+
     public bool getIsPlayerDetected()
     {
         return isPlayerDetected;
@@ -364,6 +408,12 @@ public class EnemyController : MonoBehaviour
             health = 0;
         }
 
+        //Plays the hurt sound if the enemy survives
+        if (health > 0 && hurtSound != null)
+        {
+            GameSoundEffects.playSound(hurtSound, transform.position);
+        }
+
         Debug.Log("Enemy took damage: " + damage);
         Debug.Log("Enemy health remaining: " + health);
 
@@ -375,6 +425,12 @@ public class EnemyController : MonoBehaviour
         if (health <= 0)
         {
             isDead = true;
+
+            //Plays the enemy death sound
+            if (deathSound != null)
+            {
+                GameSoundEffects.playSound(deathSound, transform.position);
+            }
 
             //Stops enemy movement
             rb.linearVelocity = Vector2.zero;
@@ -478,6 +534,28 @@ public class EnemyController : MonoBehaviour
             attackAnimationTimer = attackAnimationDuration;
             playerController.takeDamage(attackDamage);
         }
+    }
+
+    public void stunEnemy(float duration)
+    {
+        if (isDead || duration <= 0f)
+        {
+            return;
+        }
+
+        isStunned = true;
+        stunTimer = Mathf.Max(stunTimer, duration);
+
+        //Stops enemy movement
+        rb.linearVelocity = Vector2.zero;
+
+        //Stops enemy animations
+        animator.SetBool("isWalking", false);
+        animator.SetBool("isAttacking", false);
+
+        attackAnimationTimer = 0f;
+
+        Debug.Log(gameObject.name + " has been stunned!");
     }
 
     private void dropGold()

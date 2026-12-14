@@ -31,6 +31,16 @@ public class CloseRangeVisionController : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
+            PlayerController player = collision.GetComponent<PlayerController>();
+
+            //Prevents detection while the player is invisible
+            if (player.isPlayerInvisible())
+            {
+                enemyControllerScript.setCloseRangeDetection(false);
+                return;
+            }
+
+            //Checks if the enemy has a clear line of sight to the player
             enemyControllerScript.setCloseRangeDetection(enemyControllerScript.hasLineOfSight(collision.transform.position));
         }
     }

@@ -3,15 +3,34 @@ using System.Collections.Generic;
 
 public class WeaponManager : MonoBehaviour
 {
+    public enum WeaponType
+    {
+        Melee,
+        Stun,
+        Ranged
+    }
+
     [System.Serializable]
     public class WeaponSettings
     {
         public string weaponName;
         public Sprite weaponSprite;
         public Sprite weaponIcon;
+        public WeaponType weaponType;
+
         public float hitRate;
         public float damage;
         public float attackRange;
+
+        //Variables related to stun weapons
+        public float stunDuration = 3f;
+        public GameObject stunEffectPrefab;
+        public float stunEffectDuration = 0.5f;
+
+        //Variables related to ranged weapons
+        public GameObject projectilePrefab;
+        public float projectileSpeed = 8f;
+        public AudioClip attackSound;
     }
 
     [SerializeField]
@@ -30,6 +49,8 @@ public class WeaponManager : MonoBehaviour
     [SerializeField]
     private float attackAnimationDuration = 0.1f;
     private float attackAnimationTimer = 0f;
+    [SerializeField]
+    private Transform projectileSpawnPoint;
 
     private void Awake()
     {
@@ -39,6 +60,7 @@ public class WeaponManager : MonoBehaviour
 
     void Update()
     {
+
         //Prevents attacking while the game is paused
         if (Time.timeScale == 0f)
         {
@@ -127,6 +149,12 @@ public class WeaponManager : MonoBehaviour
         weaponAnimator.SetTrigger("attack");
         attackAnimationTimer = attackAnimationDuration;
 
+        //Plays the equipped weapon's attack sound
+        if (currentWeapon.attackSound != null)
+        {
+            GameSoundEffects.playSound(currentWeapon.attackSound, transform.position);
+        }
+
         //Check if the player has a damage boost
         PlayerController playerController = GetComponent<PlayerController>();
 
@@ -139,7 +167,26 @@ public class WeaponManager : MonoBehaviour
         Debug.Log("Damage: " + damage);
         Debug.Log("Attack Range: " + currentWeapon.attackRange);
 
-        //Find enemies within weapon range
+        //Determines the attack based on weapon type
+        switch (currentWeapon.weaponType)
+        {
+            case WeaponType.Melee:
+                meleeAttack(damage);
+                break;
+
+            case WeaponType.Stun:stunAttack();
+                break;
+
+            case WeaponType.Ranged:rangedAttack(damage);
+                break;
+        }
+
+        //Sets the cooldown based on the equipped weapon
+        attackTimer = currentWeapon.hitRate;
+    }
+
+    private void meleeAttack(float damage)
+    {
         Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(weaponHoldPoint.position, currentWeapon.attackRange);
 
         HashSet<EnemyController> damagedEnemies = new HashSet<EnemyController>();
@@ -160,8 +207,63 @@ public class WeaponManager : MonoBehaviour
                 enemyController.takeDamage(damage);
             }
         }
+    }
 
-        //Sets the cooldown based on the equipped weapon
-        attackTimer = currentWeapon.hitRate;
+    private void stunAttack()
+    {
+        //Creates the dust cloud
+        if (currentWeapon.stunEffectPrefab != null)
+        {
+            GameObject dustCloud = Instantiate(currentWeapon.stunEffectPrefab, weaponHoldPoint.position, Quaternion.identity);
+            dustCloud.transform.right = transform.right;
+            Destroy(dustCloud, currentWeapon.stunEffectDuration);
+        }
+
+        Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(weaponHoldPoint.position, currentWeapon.attackRange);
+
+        HashSet<EnemyController> stunnedEnemies = new HashSet<EnemyController>();
+
+        foreach (Collider2D enemy in hitEnemies)
+        {
+            if (enemy.isTrigger)
+            {
+                continue;
+            }
+
+            EnemyController enemyController = enemy.GetComponentInParent<EnemyController>();
+
+            if (enemyController != null && !stunnedEnemies.Contains(enemyController))
+            {
+                stunnedEnemies.Add(enemyController);
+                enemyController.stunEnemy(currentWeapon.stunDuration);
+            }
+        }
+    }
+
+    private void rangedAttack(float damage)
+    {
+        if (currentWeapon.projectilePrefab == null || projectileSpawnPoint == null)
+        {
+            Debug.LogWarning("Projectile is not configured!");
+            return;
+        }
+
+        Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+
+        Vector2 direction = (mousePosition - (Vector2)projectileSpawnPoint.position).normalized;
+
+        //Creates the projectile
+        GameObject projectile = Instantiate(currentWeapon.projectilePrefab,projectileSpawnPoint.position,Quaternion.identity);
+
+        ProjectileController projectileController = projectile.GetComponent<ProjectileController>();
+
+        if (projectileController != null)
+        {
+            projectileController.initialize(direction, damage, currentWeapon.projectileSpeed, currentWeapon.attackRange);
+        }
+        else
+        {
+            Destroy(projectile);
+        }
     }
 }
