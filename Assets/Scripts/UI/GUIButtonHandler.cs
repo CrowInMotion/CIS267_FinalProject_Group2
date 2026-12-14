@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class GUIButtonHandler : MonoBehaviour
 {
@@ -10,11 +11,24 @@ public class GUIButtonHandler : MonoBehaviour
     [SerializeField] private GameObject hud;
     [SerializeField] private GameObject shopUI;
 
+    [Header("Game Over Settings")]
+    [SerializeField] private TMP_Text gameOverTitle;
+
+    private int totalEnemies;
+    private int remainingEnemies;
+
     private bool gameStarted = false;
     private bool gamePaused = false;
 
     void Start()
     {
+        //Counts all enemies in the scene
+        totalEnemies = FindObjectsByType<EnemyController>().Length;
+
+        remainingEnemies = totalEnemies;
+
+        Debug.Log("Total Enemies: " + totalEnemies);
+
         showMainMenu();
     }
 
@@ -26,7 +40,7 @@ public class GUIButtonHandler : MonoBehaviour
             return;
         }
 
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (Input.GetKeyDown(KeyCode.P))
         {
             if (gamePaused)
             {
@@ -100,17 +114,45 @@ public class GUIButtonHandler : MonoBehaviour
         Debug.Log("Game Closed");
     }
 
-    public void showGameOverMenu()
+    public void showGameOverMenu(bool victory = false)
     {
         hideAllMenus();
 
         gameStarted = false;
         gamePaused = false;
 
+        //Determines the game over title
+        if (victory)
+        {
+            gameOverTitle.text = "VICTORY";
+        }
+        else
+        {
+            gameOverTitle.text = "YOU DIED";
+        }
+
         gameOverMenu.SetActive(true);
         hud.SetActive(false);
         shopUI.SetActive(false);
 
         Time.timeScale = 0f;
+    }
+
+    public void enemyDefeated()
+    {
+        if (!gameStarted || remainingEnemies <= 0)
+        {
+            return;
+        }
+
+        remainingEnemies--;
+
+        Debug.Log("Remaining Enemies: " + remainingEnemies);
+
+        //Ends the game when all enemies are defeated
+        if (remainingEnemies == 0)
+        {
+            showGameOverMenu(true);
+        }
     }
 }

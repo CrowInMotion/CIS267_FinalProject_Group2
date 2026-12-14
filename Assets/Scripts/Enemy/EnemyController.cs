@@ -65,6 +65,10 @@ public class EnemyController : MonoBehaviour
     public float searchTimer;
     private float timer = 0f;
 
+    //Game over variables
+    [SerializeField]
+    private GUIButtonHandler guiButtonHandler;
+
     //Attached to the enemy
     void Start()
     {
@@ -396,7 +400,7 @@ public class EnemyController : MonoBehaviour
 
     public void takeDamage(float damage)
     {
-        if (isDead)
+        if (isDead || damage <= 0f)
         {
             return;
         }
@@ -422,7 +426,7 @@ public class EnemyController : MonoBehaviour
 
     private void checkIfDead()
     {
-        if (health <= 0)
+        if (health <= 0 && !isDead)
         {
             isDead = true;
 
@@ -457,6 +461,12 @@ public class EnemyController : MonoBehaviour
             //Hides the enemy's vision cone and close-range indicator
             visionPivot.gameObject.SetActive(false);
             dropGold();
+
+            //Notifies GUIButtonHandler that an enemy has died
+            if (guiButtonHandler != null)
+            {
+                guiButtonHandler.enemyDefeated();
+            }
         }
     }
 
